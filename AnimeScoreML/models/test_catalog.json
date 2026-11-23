@@ -1,0 +1,2102 @@
+[
+  {
+    "id": 13856,
+    "name": "Denki Groove: UFOholic",
+    "type": "Music",
+    "episodes": 12,
+    "studio": "Unknown",
+    "release_year": 2017,
+    "release_season": "Unknown",
+    "tags": "Abstract, Animal Protagonists, Non-Human Protagonists, CG Animation",
+    "actual_rating": 2.86,
+    "predictions": {
+      "lr": 3.1,
+      "dt": 3.21,
+      "mlp": 3.07
+    },
+    "errors": {
+      "lr": 0.24,
+      "dt": 0.35,
+      "mlp": 0.21
+    }
+  },
+  {
+    "id": 8824,
+    "name": "Kagerou Daze: In a Day's",
+    "type": "Movie",
+    "episodes": 12,
+    "studio": "Jumonji",
+    "release_year": 2016,
+    "release_season": "Unknown",
+    "tags": "Drama, Mystery, Based on a Song, Shorts, Supernatural",
+    "actual_rating": 3.29,
+    "predictions": {
+      "lr": 3.42,
+      "dt": 3.5,
+      "mlp": 3.66
+    },
+    "errors": {
+      "lr": 0.13,
+      "dt": 0.21,
+      "mlp": 0.37
+    }
+  },
+  {
+    "id": 15017,
+    "name": "Armor Shop for Ladies & Gentlemen II",
+    "type": "TV   ",
+    "episodes": 12,
+    "studio": "Imagica Imageworks",
+    "release_year": 2021,
+    "release_season": "Winter",
+    "tags": "Comedy, Ecchi, Fantasy, RPG, Short Episodes, Work Life, Based on a 4-Koma Manga, Based on a Manga",
+    "actual_rating": 2.49,
+    "predictions": {
+      "lr": 3.21,
+      "dt": 2.98,
+      "mlp": 2.71
+    },
+    "errors": {
+      "lr": 0.72,
+      "dt": 0.49,
+      "mlp": 0.22
+    }
+  },
+  {
+    "id": 6087,
+    "name": "Beongae Atom",
+    "type": "Movie",
+    "episodes": 12,
+    "studio": "Unknown",
+    "release_year": 1971,
+    "release_season": "Unknown",
+    "tags": "Action, Family Friendly, Korean Animation",
+    "actual_rating": 3.44,
+    "predictions": {
+      "lr": 3.21,
+      "dt": 3.33,
+      "mlp": 3.39
+    },
+    "errors": {
+      "lr": 0.23,
+      "dt": 0.11,
+      "mlp": 0.05
+    }
+  },
+  {
+    "id": 2484,
+    "name": "Record of Grancrest War",
+    "type": "TV   ",
+    "episodes": 24,
+    "studio": "A-1 Pictures",
+    "release_year": 2018,
+    "release_season": "Winter",
+    "tags": "Action, Adventure, Drama, Fantasy, Demons, Magic, Political, Swordplay, War, Based on a Light Novel, Sexual Content,, Violence",
+    "actual_rating": 3.73,
+    "predictions": {
+      "lr": 3.9,
+      "dt": 3.69,
+      "mlp": 4.13
+    },
+    "errors": {
+      "lr": 0.17,
+      "dt": 0.04,
+      "mlp": 0.4
+    }
+  },
+  {
+    "id": 1376,
+    "name": "The Wallflower",
+    "type": "TV   ",
+    "episodes": 25,
+    "studio": "Nippon Animation",
+    "release_year": 2006,
+    "release_season": "Fall ",
+    "tags": "Comedy, Reverse Harem, Shoujo, Chibi, Mansion, School Life, Based on a Manga",
+    "actual_rating": 3.89,
+    "predictions": {
+      "lr": 3.48,
+      "dt": 3.78,
+      "mlp": 3.24
+    },
+    "errors": {
+      "lr": 0.41,
+      "dt": 0.11,
+      "mlp": 0.65
+    }
+  },
+  {
+    "id": 12668,
+    "name": "Music Girls (2015)",
+    "type": "Movie",
+    "episodes": 12,
+    "studio": "Studio DEEN",
+    "release_year": 2015,
+    "release_season": "Unknown",
+    "tags": "Slice of Life, Anime Tamago, Music, School Life, Shorts, Original Work",
+    "actual_rating": 3.03,
+    "predictions": {
+      "lr": 3.44,
+      "dt": 3.5,
+      "mlp": 3.75
+    },
+    "errors": {
+      "lr": 0.41,
+      "dt": 0.47,
+      "mlp": 0.72
+    }
+  },
+  {
+    "id": 14935,
+    "name": "Double-J",
+    "type": "TV   ",
+    "episodes": 11,
+    "studio": "DLE",
+    "release_year": 2011,
+    "release_season": "Summer",
+    "tags": "Comedy, Shounen, Episodic, Gag, School Club, School Life, Short Episodes, Based on a Manga",
+    "actual_rating": 2.55,
+    "predictions": {
+      "lr": 3.35,
+      "dt": 2.98,
+      "mlp": 3.24
+    },
+    "errors": {
+      "lr": 0.8,
+      "dt": 0.43,
+      "mlp": 0.69
+    }
+  },
+  {
+    "id": 3895,
+    "name": "Mahoromatic: I'm Home!",
+    "type": "TV Sp",
+    "episodes": 12,
+    "studio": "GAINAX",
+    "release_year": 2009,
+    "release_season": "Unknown",
+    "tags": "Comedy, Ecchi, Seinen, Androids, Maids, Non-Human Protagonists, Robots, Based on a Manga",
+    "actual_rating": 3.59,
+    "predictions": {
+      "lr": 3.42,
+      "dt": 3.78,
+      "mlp": 3.67
+    },
+    "errors": {
+      "lr": 0.17,
+      "dt": 0.19,
+      "mlp": 0.08
+    }
+  },
+  {
+    "id": 6344,
+    "name": "Crayon Shin-chan Gaiden: Kazokuzure Ookami",
+    "type": "Web  ",
+    "episodes": 13,
+    "studio": "Shin-Ei Animation",
+    "release_year": 2017,
+    "release_season": "Winter",
+    "tags": "Action, Comedy, Shounen, Feudal Japan, Samurai, Short Episodes, Swordplay, Based on a Manga",
+    "actual_rating": 3.43,
+    "predictions": {
+      "lr": 3.41,
+      "dt": 3.13,
+      "mlp": 3.58
+    },
+    "errors": {
+      "lr": 0.02,
+      "dt": 0.3,
+      "mlp": 0.15
+    }
+  },
+  {
+    "id": 9322,
+    "name": "Daphne in the Brilliant Blue Specials",
+    "type": "DVD S",
+    "episodes": 12,
+    "studio": "J.C.Staff",
+    "release_year": 2004,
+    "release_season": "Unknown",
+    "tags": "Action, Ecchi, Original Work",
+    "actual_rating": 3.27,
+    "predictions": {
+      "lr": 3.17,
+      "dt": 3.31,
+      "mlp": 3.12
+    },
+    "errors": {
+      "lr": 0.1,
+      "dt": 0.04,
+      "mlp": 0.15
+    }
+  },
+  {
+    "id": 15093,
+    "name": "Himote House",
+    "type": "TV   ",
+    "episodes": 12,
+    "studio": "Bouncy",
+    "release_year": 2018,
+    "release_season": "Fall ",
+    "tags": "Comedy, Slice of Life, Roommates, Short Episodes, CG Animation, Original Work",
+    "actual_rating": 2.43,
+    "predictions": {
+      "lr": 3.16,
+      "dt": 2.98,
+      "mlp": 2.65
+    },
+    "errors": {
+      "lr": 0.73,
+      "dt": 0.55,
+      "mlp": 0.22
+    }
+  },
+  {
+    "id": 10469,
+    "name": "Umi no Yami, Tsuki no Kage",
+    "type": "OVA  ",
+    "episodes": 3,
+    "studio": "Visual 80",
+    "release_year": 1989,
+    "release_season": "Unknown",
+    "tags": "Fantasy, Horror, Josei, Based on a Manga",
+    "actual_rating": 3.2,
+    "predictions": {
+      "lr": 3.26,
+      "dt": 3.19,
+      "mlp": 3.2
+    },
+    "errors": {
+      "lr": 0.06,
+      "dt": 0.01,
+      "mlp": 0.0
+    }
+  },
+  {
+    "id": 6647,
+    "name": "Tenku Senki Shurato",
+    "type": "TV   ",
+    "episodes": 38,
+    "studio": "Tatsunoko Production",
+    "release_year": 1989,
+    "release_season": "Unknown",
+    "tags": "Fantasy, Based on a Manga",
+    "actual_rating": 3.41,
+    "predictions": {
+      "lr": 3.44,
+      "dt": 3.49,
+      "mlp": 3.52
+    },
+    "errors": {
+      "lr": 0.03,
+      "dt": 0.08,
+      "mlp": 0.11
+    }
+  },
+  {
+    "id": 7273,
+    "name": "Fantasy Adventure: Nagagutsu wo Haita Neko no Bouken",
+    "type": "TV   ",
+    "episodes": 26,
+    "studio": "Unknown",
+    "release_year": 1992,
+    "release_season": "Unknown",
+    "tags": "Adventure, Fantasy, Animal Protagonists, Anthropomorphic, Non-Human Protagonists, Based on a Fairy Tale",
+    "actual_rating": 3.38,
+    "predictions": {
+      "lr": 3.28,
+      "dt": 3.33,
+      "mlp": 3.33
+    },
+    "errors": {
+      "lr": 0.1,
+      "dt": 0.05,
+      "mlp": 0.05
+    }
+  },
+  {
+    "id": 14490,
+    "name": "Marvel Disk Wars: The Avengers",
+    "type": "TV   ",
+    "episodes": 51,
+    "studio": "Toei Animation",
+    "release_year": 2014,
+    "release_season": "Spring",
+    "tags": "Action, Adventure, Sci Fi, Marvel Comics, Superheroes, Superpowers, Based on a Comic Book",
+    "actual_rating": 2.73,
+    "predictions": {
+      "lr": 3.49,
+      "dt": 3.31,
+      "mlp": 3.55
+    },
+    "errors": {
+      "lr": 0.76,
+      "dt": 0.58,
+      "mlp": 0.82
+    }
+  },
+  {
+    "id": 11195,
+    "name": "Comical Psychosomatic Medicine",
+    "type": "Web  ",
+    "episodes": 20,
+    "studio": "Shin-Ei Animation",
+    "release_year": 2015,
+    "release_season": "Winter",
+    "tags": "Comedy, Seinen, Educational, Medical, Nurses, Short Episodes, Based on a Manga",
+    "actual_rating": 3.15,
+    "predictions": {
+      "lr": 3.32,
+      "dt": 3.16,
+      "mlp": 3.55
+    },
+    "errors": {
+      "lr": 0.17,
+      "dt": 0.01,
+      "mlp": 0.4
+    }
+  },
+  {
+    "id": 10808,
+    "name": "Shiawase Kyou Ryuu Ondo",
+    "type": "Music",
+    "episodes": 12,
+    "studio": "Unknown",
+    "release_year": 2002,
+    "release_season": "Unknown",
+    "tags": "Minna no Uta",
+    "actual_rating": 3.18,
+    "predictions": {
+      "lr": 3.13,
+      "dt": 3.08,
+      "mlp": 3.11
+    },
+    "errors": {
+      "lr": 0.05,
+      "dt": 0.1,
+      "mlp": 0.07
+    }
+  },
+  {
+    "id": 13887,
+    "name": "Chie-P: Cleaning Switch",
+    "type": "Music",
+    "episodes": 12,
+    "studio": "Unknown",
+    "release_year": 2008,
+    "release_season": "Unknown",
+    "tags": "Vocaloid, CG Animation",
+    "actual_rating": 2.86,
+    "predictions": {
+      "lr": 3.12,
+      "dt": 3.16,
+      "mlp": 3.14
+    },
+    "errors": {
+      "lr": 0.26,
+      "dt": 0.3,
+      "mlp": 0.28
+    }
+  },
+  {
+    "id": 10024,
+    "name": "Baby Felix",
+    "type": "TV   ",
+    "episodes": 65,
+    "studio": "Radix Ace Entertainment",
+    "release_year": 2000,
+    "release_season": "Fall ",
+    "tags": "Adventure, Comedy, Animal Protagonists, Anthropomorphic, Cats, Family Friendly, Non-Human Protagonists, Short Episodes, Based on a Cartoon",
+    "actual_rating": 3.23,
+    "predictions": {
+      "lr": 3.14,
+      "dt": 3.31,
+      "mlp": 3.24
+    },
+    "errors": {
+      "lr": 0.09,
+      "dt": 0.08,
+      "mlp": 0.01
+    }
+  },
+  {
+    "id": 8693,
+    "name": "PJ Berri no Mogumogu Munyamunya",
+    "type": "TV   ",
+    "episodes": 20,
+    "studio": "Doga Kobo",
+    "release_year": 2016,
+    "release_season": "Summer",
+    "tags": "Comedy, Fantasy, Animal Protagonists, Anthropomorphic, Non-Human Protagonists, Short Episodes, Based on a Video Game",
+    "actual_rating": 3.3,
+    "predictions": {
+      "lr": 3.2,
+      "dt": 3.16,
+      "mlp": 2.99
+    },
+    "errors": {
+      "lr": 0.1,
+      "dt": 0.14,
+      "mlp": 0.31
+    }
+  },
+  {
+    "id": 4848,
+    "name": "Dragon Ball Z Movie 6: Return of Cooler",
+    "type": "Movie",
+    "episodes": 12,
+    "studio": "Toei Animation",
+    "release_year": 1992,
+    "release_season": "Unknown",
+    "tags": "Action, Shounen, Aliens, Hand to Hand Combat, Martial Arts, Superpowers, Based on a Manga",
+    "actual_rating": 3.52,
+    "predictions": {
+      "lr": 3.62,
+      "dt": 3.49,
+      "mlp": 3.55
+    },
+    "errors": {
+      "lr": 0.1,
+      "dt": 0.03,
+      "mlp": 0.03
+    }
+  },
+  {
+    "id": 11588,
+    "name": "Iryou Keiei Consultant",
+    "type": "Web  ",
+    "episodes": 1,
+    "studio": "Unknown",
+    "release_year": 2017,
+    "release_season": "Unknown",
+    "tags": "No Dialogue, Promotional, Shorts, Work Life",
+    "actual_rating": 3.12,
+    "predictions": {
+      "lr": 2.95,
+      "dt": 3.18,
+      "mlp": 3.22
+    },
+    "errors": {
+      "lr": 0.17,
+      "dt": 0.06,
+      "mlp": 0.1
+    }
+  },
+  {
+    "id": 11026,
+    "name": "Mahou Tsukai Sally Movie",
+    "type": "Movie",
+    "episodes": 12,
+    "studio": "Toei Animation",
+    "release_year": 1990,
+    "release_season": "Unknown",
+    "tags": "Magical Girl, Shoujo, Henshin Heroes, Magic, Witches, Based on a Manga",
+    "actual_rating": 3.16,
+    "predictions": {
+      "lr": 3.46,
+      "dt": 3.49,
+      "mlp": 3.76
+    },
+    "errors": {
+      "lr": 0.3,
+      "dt": 0.33,
+      "mlp": 0.6
+    }
+  },
+  {
+    "id": 3790,
+    "name": "Shengshi Zhuang Niang",
+    "type": "Web  ",
+    "episodes": 20,
+    "studio": "Unknown",
+    "release_year": 2018,
+    "release_season": "Unknown",
+    "tags": "Drama, Chinese Animation, Based on a Web Novel",
+    "actual_rating": 3.6,
+    "predictions": {
+      "lr": 3.66,
+      "dt": 3.59,
+      "mlp": 3.69
+    },
+    "errors": {
+      "lr": 0.06,
+      "dt": 0.01,
+      "mlp": 0.09
+    }
+  },
+  {
+    "id": 11080,
+    "name": "Mitsuhiro Hidaka: Role Playing Soldier",
+    "type": "Music",
+    "episodes": 12,
+    "studio": "Unknown",
+    "release_year": 2019,
+    "release_season": "Unknown",
+    "tags": "Action, Fantasy, RPG",
+    "actual_rating": 3.16,
+    "predictions": {
+      "lr": 3.32,
+      "dt": 3.37,
+      "mlp": 3.34
+    },
+    "errors": {
+      "lr": 0.16,
+      "dt": 0.21,
+      "mlp": 0.18
+    }
+  },
+  {
+    "id": 11393,
+    "name": "Kagaku Manga Survival PV",
+    "type": "Web  ",
+    "episodes": 12,
+    "studio": "Toei Animation",
+    "release_year": 2019,
+    "release_season": "Unknown",
+    "tags": "Comedy, Promotional, Based on a Manga",
+    "actual_rating": 3.14,
+    "predictions": {
+      "lr": 3.4,
+      "dt": 3.78,
+      "mlp": 3.45
+    },
+    "errors": {
+      "lr": 0.26,
+      "dt": 0.64,
+      "mlp": 0.31
+    }
+  },
+  {
+    "id": 2092,
+    "name": "Drifters OVA",
+    "type": "OVA  ",
+    "episodes": 1,
+    "studio": "Hoods Entertainment",
+    "release_year": 2018,
+    "release_season": "Unknown",
+    "tags": "Action, Fantasy, Seinen, Dark Fantasy, Person in a Strange World, Rebellions, Samurai, Based on a Manga, Explicit Violence",
+    "actual_rating": 3.78,
+    "predictions": {
+      "lr": 3.49,
+      "dt": 3.49,
+      "mlp": 3.68
+    },
+    "errors": {
+      "lr": 0.29,
+      "dt": 0.29,
+      "mlp": 0.1
+    }
+  },
+  {
+    "id": 11284,
+    "name": "Sakura Yori Ai wo Nosete",
+    "type": "Movie",
+    "episodes": 12,
+    "studio": "Unknown",
+    "release_year": 1976,
+    "release_season": "Unknown",
+    "tags": "Comedy, Slice of Life, Shorts, Trains",
+    "actual_rating": 3.14,
+    "predictions": {
+      "lr": 3.04,
+      "dt": 3.05,
+      "mlp": 3.26
+    },
+    "errors": {
+      "lr": 0.1,
+      "dt": 0.09,
+      "mlp": 0.12
+    }
+  },
+  {
+    "id": 2060,
+    "name": "Touken Ranbu: Hanamaru ~Makuai Kaisouroku~",
+    "type": "Movie",
+    "episodes": 12,
+    "studio": "Doga Kobo",
+    "release_year": 2017,
+    "release_season": "Unknown",
+    "tags": "Fantasy, Slice of Life, Anthropomorphic, Historical, Recap, Swordplay, Based on a Video Game",
+    "actual_rating": 3.78,
+    "predictions": {
+      "lr": 3.6,
+      "dt": 3.5,
+      "mlp": 3.58
+    },
+    "errors": {
+      "lr": 0.18,
+      "dt": 0.28,
+      "mlp": 0.2
+    }
+  },
+  {
+    "id": 15361,
+    "name": "Love Bites",
+    "type": "Web  ",
+    "episodes": 1,
+    "studio": "Unknown",
+    "release_year": 2016,
+    "release_season": "Unknown",
+    "tags": "GL, Horror, Shoujo-ai, Dark Comedy, No Dialogue, Shorts, CG Animation, Violence",
+    "actual_rating": 1.48,
+    "predictions": {
+      "lr": 3.05,
+      "dt": 3.18,
+      "mlp": 2.98
+    },
+    "errors": {
+      "lr": 1.57,
+      "dt": 1.7,
+      "mlp": 1.5
+    }
+  },
+  {
+    "id": 1774,
+    "name": "The Wind Guardians",
+    "type": "Movie",
+    "episodes": 12,
+    "studio": "Beijing Rocen",
+    "release_year": 2018,
+    "release_season": "Unknown",
+    "tags": "Adventure, Chinese Animation, CG Animation",
+    "actual_rating": 3.82,
+    "predictions": {
+      "lr": 3.63,
+      "dt": 3.58,
+      "mlp": 3.84
+    },
+    "errors": {
+      "lr": 0.19,
+      "dt": 0.24,
+      "mlp": 0.02
+    }
+  },
+  {
+    "id": 8437,
+    "name": "MegaMan: NT Warrior",
+    "type": "TV   ",
+    "episodes": 56,
+    "studio": "XEBEC",
+    "release_year": 2002,
+    "release_season": "Spring",
+    "tags": "Action, Adventure, Comedy, Sci Fi, Proxy Battles",
+    "actual_rating": 3.32,
+    "predictions": {
+      "lr": 3.41,
+      "dt": 3.31,
+      "mlp": 3.6
+    },
+    "errors": {
+      "lr": 0.09,
+      "dt": 0.01,
+      "mlp": 0.28
+    }
+  },
+  {
+    "id": 4018,
+    "name": "Ttori wa Zeta Robot",
+    "type": "Movie",
+    "episodes": 12,
+    "studio": "Unknown",
+    "release_year": 1985,
+    "release_season": "Unknown",
+    "tags": "Action, Adventure, Mecha, Family Friendly, Korean Animation",
+    "actual_rating": 3.58,
+    "predictions": {
+      "lr": 3.35,
+      "dt": 3.33,
+      "mlp": 3.43
+    },
+    "errors": {
+      "lr": 0.23,
+      "dt": 0.25,
+      "mlp": 0.15
+    }
+  },
+  {
+    "id": 11294,
+    "name": "Pokemon: Diamond and Pearl Clip Show",
+    "type": "TV Sp",
+    "episodes": 12,
+    "studio": "OLM",
+    "release_year": 2006,
+    "release_season": "Unknown",
+    "tags": "Adventure, Fantasy, Shounen, Family Friendly, Monsters, Proxy Battles, Recap, Based on a Video Game",
+    "actual_rating": 3.14,
+    "predictions": {
+      "lr": 3.46,
+      "dt": 3.31,
+      "mlp": 3.27
+    },
+    "errors": {
+      "lr": 0.32,
+      "dt": 0.17,
+      "mlp": 0.13
+    }
+  },
+  {
+    "id": 9884,
+    "name": "Starship Girl Yamamoto Yohko",
+    "type": "TV   ",
+    "episodes": 26,
+    "studio": "J.C.Staff",
+    "release_year": 1999,
+    "release_season": "Spring",
+    "tags": "Comedy, Sci Fi, Outer Space, Based on a Light Novel",
+    "actual_rating": 3.23,
+    "predictions": {
+      "lr": 3.44,
+      "dt": 3.69,
+      "mlp": 3.65
+    },
+    "errors": {
+      "lr": 0.21,
+      "dt": 0.46,
+      "mlp": 0.42
+    }
+  },
+  {
+    "id": 4099,
+    "name": "EGOIST: Eiyuu Unmei no Uta",
+    "type": "Music",
+    "episodes": 12,
+    "studio": "Unknown",
+    "release_year": 2017,
+    "release_season": "Unknown",
+    "tags": "Action, Fantasy, Magic, Swordplay",
+    "actual_rating": 3.57,
+    "predictions": {
+      "lr": 3.32,
+      "dt": 3.21,
+      "mlp": 3.3
+    },
+    "errors": {
+      "lr": 0.25,
+      "dt": 0.36,
+      "mlp": 0.27
+    }
+  },
+  {
+    "id": 14717,
+    "name": "My Sister, My Writer",
+    "type": "TV   ",
+    "episodes": 10,
+    "studio": "Magia Doraglier",
+    "release_year": 2018,
+    "release_season": "Fall ",
+    "tags": "Comedy, Harem, Romance, Brother Complex, Novel Industry, Panty Shots, Romantic Comedy, Siblings, Writers, Based on a Light Novel",
+    "actual_rating": 2.65,
+    "predictions": {
+      "lr": 3.51,
+      "dt": 3.69,
+      "mlp": 3.77
+    },
+    "errors": {
+      "lr": 0.86,
+      "dt": 1.04,
+      "mlp": 1.12
+    }
+  },
+  {
+    "id": 10597,
+    "name": "Tawawa on Monday Specials",
+    "type": "DVD S",
+    "episodes": 12,
+    "studio": "Pine Jam",
+    "release_year": 2016,
+    "release_season": "Unknown",
+    "tags": "Ecchi, Slice of Life, Salaryman, Based on a Manga",
+    "actual_rating": 3.19,
+    "predictions": {
+      "lr": 3.31,
+      "dt": 3.49,
+      "mlp": 3.43
+    },
+    "errors": {
+      "lr": 0.12,
+      "dt": 0.3,
+      "mlp": 0.24
+    }
+  },
+  {
+    "id": 14718,
+    "name": "Yumekuri",
+    "type": "OVA  ",
+    "episodes": 1,
+    "studio": "diomedea",
+    "release_year": 2012,
+    "release_season": "Unknown",
+    "tags": "Fantasy, Seinen, Slice of Life, Hotels and Inns, Shorts, Based on a Manga",
+    "actual_rating": 2.65,
+    "predictions": {
+      "lr": 3.29,
+      "dt": 3.49,
+      "mlp": 3.1
+    },
+    "errors": {
+      "lr": 0.64,
+      "dt": 0.84,
+      "mlp": 0.45
+    }
+  },
+  {
+    "id": 14939,
+    "name": "Milpom",
+    "type": "Web  ",
+    "episodes": 6,
+    "studio": "BN Pictures",
+    "release_year": 2015,
+    "release_season": "Fall ",
+    "tags": "Comedy, Short Episodes, Stop Motion Animation, Original Work",
+    "actual_rating": 2.55,
+    "predictions": {
+      "lr": 3.08,
+      "dt": 3.13,
+      "mlp": 2.97
+    },
+    "errors": {
+      "lr": 0.53,
+      "dt": 0.58,
+      "mlp": 0.42
+    }
+  },
+  {
+    "id": 10526,
+    "name": "A Sister's All You Need Specials",
+    "type": "DVD S",
+    "episodes": 12,
+    "studio": "SILVER LINK.",
+    "release_year": 2018,
+    "release_season": "Unknown",
+    "tags": "Comedy, Chibi",
+    "actual_rating": 3.2,
+    "predictions": {
+      "lr": 3.33,
+      "dt": 3.31,
+      "mlp": 3.32
+    },
+    "errors": {
+      "lr": 0.13,
+      "dt": 0.11,
+      "mlp": 0.12
+    }
+  },
+  {
+    "id": 13264,
+    "name": "Bobobo-bo Bo-bobo",
+    "type": "TV   ",
+    "episodes": 76,
+    "studio": "Toei Animation",
+    "release_year": 2003,
+    "release_season": "Fall ",
+    "tags": "Action, Adventure, Comedy, Sci Fi, Gag, Parody, Superpowers, Based on a Manga",
+    "actual_rating": 2.96,
+    "predictions": {
+      "lr": 3.55,
+      "dt": 3.49,
+      "mlp": 3.74
+    },
+    "errors": {
+      "lr": 0.59,
+      "dt": 0.53,
+      "mlp": 0.78
+    }
+  },
+  {
+    "id": 7026,
+    "name": "Yatterman: Shin Yattermecha Osu gou! Omocha no Kuni de Dai Ketsudan da Koron!",
+    "type": "Movie",
+    "episodes": 12,
+    "studio": "Tatsunoko Production",
+    "release_year": 2009,
+    "release_season": "Unknown",
+    "tags": "Superheroes",
+    "actual_rating": 3.39,
+    "predictions": {
+      "lr": 3.46,
+      "dt": 3.5,
+      "mlp": 3.62
+    },
+    "errors": {
+      "lr": 0.07,
+      "dt": 0.11,
+      "mlp": 0.23
+    }
+  },
+  {
+    "id": 9336,
+    "name": "Legend of the Forest",
+    "type": "Movie",
+    "episodes": 12,
+    "studio": "Tezuka Productions",
+    "release_year": 1988,
+    "release_season": "Unknown",
+    "tags": "Animal Protagonists, Environmental, Forest, Non-Human Protagonists, Shorts, Original Work",
+    "actual_rating": 3.27,
+    "predictions": {
+      "lr": 3.12,
+      "dt": 3.5,
+      "mlp": 3.18
+    },
+    "errors": {
+      "lr": 0.15,
+      "dt": 0.23,
+      "mlp": 0.09
+    }
+  },
+  {
+    "id": 4965,
+    "name": "Hajime Ningen Gon",
+    "type": "TV   ",
+    "episodes": 39,
+    "studio": "Pierrot",
+    "release_year": 1996,
+    "release_season": "Unknown",
+    "tags": "Comedy, Seinen, Historical, Prehistoric, Based on a Manga",
+    "actual_rating": 3.51,
+    "predictions": {
+      "lr": 3.55,
+      "dt": 3.49,
+      "mlp": 3.62
+    },
+    "errors": {
+      "lr": 0.04,
+      "dt": 0.02,
+      "mlp": 0.11
+    }
+  },
+  {
+    "id": 9625,
+    "name": "Nejishiki: Nijimu Sekai",
+    "type": "Music",
+    "episodes": 12,
+    "studio": "Unknown",
+    "release_year": 2020,
+    "release_season": "Unknown",
+    "tags": "Vocaloid",
+    "actual_rating": 3.25,
+    "predictions": {
+      "lr": 3.22,
+      "dt": 3.37,
+      "mlp": 3.3
+    },
+    "errors": {
+      "lr": 0.03,
+      "dt": 0.12,
+      "mlp": 0.05
+    }
+  },
+  {
+    "id": 10364,
+    "name": "Osamake: Romcom Where The Childhood Friend Won't Lose",
+    "type": "TV   ",
+    "episodes": 12,
+    "studio": "Doga Kobo",
+    "release_year": 2021,
+    "release_season": "Spring",
+    "tags": "Comedy, Drama, Harem, Romance, Childhood Friends, Revenge, School Life, Based on a Light Novel",
+    "actual_rating": 3.2,
+    "predictions": {
+      "lr": 3.8,
+      "dt": 3.69,
+      "mlp": 3.98
+    },
+    "errors": {
+      "lr": 0.6,
+      "dt": 0.49,
+      "mlp": 0.78
+    }
+  },
+  {
+    "id": 3410,
+    "name": "Tales of Symphonia the Animation: Sylvarant Episode",
+    "type": "OVA  ",
+    "episodes": 4,
+    "studio": "ufotable",
+    "release_year": 2007,
+    "release_season": "Unknown",
+    "tags": "Action, Adventure, Fantasy, Magic, Swordplay, Based on a Video Game",
+    "actual_rating": 3.63,
+    "predictions": {
+      "lr": 3.37,
+      "dt": 3.31,
+      "mlp": 3.6
+    },
+    "errors": {
+      "lr": 0.26,
+      "dt": 0.32,
+      "mlp": 0.03
+    }
+  },
+  {
+    "id": 7229,
+    "name": "Zoku Attacker You! Kin Medal e no Michi",
+    "type": "TV   ",
+    "episodes": 52,
+    "studio": "Knack",
+    "release_year": 2008,
+    "release_season": "Unknown",
+    "tags": "Romance, Shoujo, Sports, Volleyball, Based on a Manga",
+    "actual_rating": 3.38,
+    "predictions": {
+      "lr": 3.54,
+      "dt": 3.49,
+      "mlp": 3.87
+    },
+    "errors": {
+      "lr": 0.16,
+      "dt": 0.11,
+      "mlp": 0.49
+    }
+  },
+  {
+    "id": 837,
+    "name": "Magical Girl Lyrical Nanoha The MOVIE 1st",
+    "type": "Movie",
+    "episodes": 12,
+    "studio": "Seven Arcs",
+    "release_year": 2010,
+    "release_season": "Unknown",
+    "tags": "Action, Fantasy, Magical Girl, Contemporary Fantasy, Henshin Heroes, Magic, Recap, Urban Fantasy, Original Work, Mature Themes,, Nudity,, Domestic Abuse",
+    "actual_rating": 4.01,
+    "predictions": {
+      "lr": 3.54,
+      "dt": 3.5,
+      "mlp": 3.99
+    },
+    "errors": {
+      "lr": 0.47,
+      "dt": 0.51,
+      "mlp": 0.02
+    }
+  },
+  {
+    "id": 7493,
+    "name": "Chao Wa Zhanshi: Weiwu Jiaoguan",
+    "type": "Movie",
+    "episodes": 12,
+    "studio": "Unknown",
+    "release_year": 2012,
+    "release_season": "Unknown",
+    "tags": "Action, Sci Fi, Chinese Animation, CG Animation",
+    "actual_rating": 3.37,
+    "predictions": {
+      "lr": 3.59,
+      "dt": 3.39,
+      "mlp": 3.57
+    },
+    "errors": {
+      "lr": 0.22,
+      "dt": 0.02,
+      "mlp": 0.2
+    }
+  },
+  {
+    "id": 12399,
+    "name": "Late Night! The Genius Bakabon",
+    "type": "TV   ",
+    "episodes": 12,
+    "studio": "St. Signpost",
+    "release_year": 2018,
+    "release_season": "Summer",
+    "tags": "Comedy, Shounen, Gag, Based on a Manga",
+    "actual_rating": 3.05,
+    "predictions": {
+      "lr": 3.5,
+      "dt": 3.49,
+      "mlp": 3.84
+    },
+    "errors": {
+      "lr": 0.45,
+      "dt": 0.44,
+      "mlp": 0.79
+    }
+  },
+  {
+    "id": 12703,
+    "name": "Three Monks",
+    "type": "Movie",
+    "episodes": 12,
+    "studio": "Unknown",
+    "release_year": 1980,
+    "release_season": "Unknown",
+    "tags": "Chinese Animation, No Dialogue",
+    "actual_rating": 3.02,
+    "predictions": {
+      "lr": 3.37,
+      "dt": 3.39,
+      "mlp": 3.37
+    },
+    "errors": {
+      "lr": 0.35,
+      "dt": 0.37,
+      "mlp": 0.35
+    }
+  },
+  {
+    "id": 12020,
+    "name": "Robot Girls Z+",
+    "type": "Web  ",
+    "episodes": 6,
+    "studio": "Toei Animation",
+    "release_year": 2015,
+    "release_season": "Spring",
+    "tags": "Action, Comedy, Ecchi, Mecha, Sci Fi, Anthropomorphic, Parody, Short Episodes",
+    "actual_rating": 3.09,
+    "predictions": {
+      "lr": 3.07,
+      "dt": 3.13,
+      "mlp": 2.93
+    },
+    "errors": {
+      "lr": 0.02,
+      "dt": 0.04,
+      "mlp": 0.16
+    }
+  },
+  {
+    "id": 1813,
+    "name": "Ghost Messenger",
+    "type": "OVA  ",
+    "episodes": 6,
+    "studio": "Studio Animal",
+    "release_year": 2010,
+    "release_season": "Unknown",
+    "tags": "Action, Fantasy, Sci Fi, Korean Animation",
+    "actual_rating": 3.82,
+    "predictions": {
+      "lr": 3.31,
+      "dt": 3.31,
+      "mlp": 3.32
+    },
+    "errors": {
+      "lr": 0.51,
+      "dt": 0.51,
+      "mlp": 0.5
+    }
+  },
+  {
+    "id": 10394,
+    "name": "Happy Happy Birthday",
+    "type": "Music",
+    "episodes": 12,
+    "studio": "Unknown",
+    "release_year": 2001,
+    "release_season": "Unknown",
+    "tags": "Minna no Uta",
+    "actual_rating": 3.2,
+    "predictions": {
+      "lr": 3.12,
+      "dt": 3.08,
+      "mlp": 3.13
+    },
+    "errors": {
+      "lr": 0.08,
+      "dt": 0.12,
+      "mlp": 0.07
+    }
+  },
+  {
+    "id": 4708,
+    "name": "Zentrix",
+    "type": "TV   ",
+    "episodes": 26,
+    "studio": "Unknown",
+    "release_year": 2003,
+    "release_season": "Unknown",
+    "tags": "Adventure, Sci Fi, Chinese Animation, Robots, Time Travel, CG Animation, Original Work",
+    "actual_rating": 3.53,
+    "predictions": {
+      "lr": 3.45,
+      "dt": 3.59,
+      "mlp": 3.32
+    },
+    "errors": {
+      "lr": 0.08,
+      "dt": 0.06,
+      "mlp": 0.21
+    }
+  },
+  {
+    "id": 10794,
+    "name": "The Boy and the Blue Sea",
+    "type": "OVA  ",
+    "episodes": 1,
+    "studio": "Unknown",
+    "release_year": 1983,
+    "release_season": "Unknown",
+    "tags": "Drama, Slice of Life, Ocean",
+    "actual_rating": 3.18,
+    "predictions": {
+      "lr": 3.26,
+      "dt": 3.33,
+      "mlp": 3.29
+    },
+    "errors": {
+      "lr": 0.08,
+      "dt": 0.15,
+      "mlp": 0.11
+    }
+  },
+  {
+    "id": 10003,
+    "name": "Toki wa Meguru: Tokyo Station",
+    "type": "Web  ",
+    "episodes": 1,
+    "studio": "A-1 Pictures",
+    "release_year": 2014,
+    "release_season": "Spring",
+    "tags": "Promotional, Shorts, Trains",
+    "actual_rating": 3.23,
+    "predictions": {
+      "lr": 3.08,
+      "dt": 3.31,
+      "mlp": 3.31
+    },
+    "errors": {
+      "lr": 0.15,
+      "dt": 0.08,
+      "mlp": 0.08
+    }
+  },
+  {
+    "id": 3064,
+    "name": "Hoongi: Sumbakkokjil",
+    "type": "Music",
+    "episodes": 12,
+    "studio": "Unknown",
+    "release_year": 2012,
+    "release_season": "Unknown",
+    "tags": "Horror, Korean Animation, Supernatural, Vocaloid",
+    "actual_rating": 3.66,
+    "predictions": {
+      "lr": 3.24,
+      "dt": 3.16,
+      "mlp": 3.26
+    },
+    "errors": {
+      "lr": 0.42,
+      "dt": 0.5,
+      "mlp": 0.4
+    }
+  },
+  {
+    "id": 7142,
+    "name": "Chiisai Sensuikan ni Koi wo Shita Dekasugiru Kujira no Hanashi",
+    "type": "TV Sp",
+    "episodes": 12,
+    "studio": "Shin-Ei Animation",
+    "release_year": 2004,
+    "release_season": "Unknown",
+    "tags": "Drama, Ocean, World War 2",
+    "actual_rating": 3.39,
+    "predictions": {
+      "lr": 3.45,
+      "dt": 3.31,
+      "mlp": 3.47
+    },
+    "errors": {
+      "lr": 0.06,
+      "dt": 0.08,
+      "mlp": 0.08
+    }
+  },
+  {
+    "id": 10000,
+    "name": "Natsu to Suisei: City",
+    "type": "Music",
+    "episodes": 12,
+    "studio": "Unknown",
+    "release_year": 2019,
+    "release_season": "Unknown",
+    "tags": "",
+    "actual_rating": 3.23,
+    "predictions": {
+      "lr": 3.23,
+      "dt": 3.37,
+      "mlp": 3.35
+    },
+    "errors": {
+      "lr": 0.0,
+      "dt": 0.14,
+      "mlp": 0.12
+    }
+  },
+  {
+    "id": 6035,
+    "name": "Kaitei Daisensou: Ai no 20,000 Miles",
+    "type": "TV Sp",
+    "episodes": 12,
+    "studio": "Tatsunoko Production",
+    "release_year": 1981,
+    "release_season": "Unknown",
+    "tags": "Action, Adventure",
+    "actual_rating": 3.45,
+    "predictions": {
+      "lr": 3.23,
+      "dt": 3.31,
+      "mlp": 3.33
+    },
+    "errors": {
+      "lr": 0.22,
+      "dt": 0.14,
+      "mlp": 0.12
+    }
+  },
+  {
+    "id": 9740,
+    "name": "Da Capo III",
+    "type": "TV   ",
+    "episodes": 13,
+    "studio": "Actas",
+    "release_year": 2013,
+    "release_season": "Winter",
+    "tags": "Fantasy, Harem, Romance, Island, Magic, School Club, School Life, Based on a Visual Novel",
+    "actual_rating": 3.24,
+    "predictions": {
+      "lr": 3.54,
+      "dt": 3.31,
+      "mlp": 3.6
+    },
+    "errors": {
+      "lr": 0.3,
+      "dt": 0.07,
+      "mlp": 0.36
+    }
+  },
+  {
+    "id": 10969,
+    "name": "Dangaioh: Hyper-Combat Unit",
+    "type": "OVA  ",
+    "episodes": 3,
+    "studio": "AIC",
+    "release_year": 1987,
+    "release_season": "Unknown",
+    "tags": "Action, Mecha, Sci Fi, Amnesia, Psychic Powers, Space Pirates, Superpowers, Original Work",
+    "actual_rating": 3.17,
+    "predictions": {
+      "lr": 3.23,
+      "dt": 3.31,
+      "mlp": 3.1
+    },
+    "errors": {
+      "lr": 0.06,
+      "dt": 0.14,
+      "mlp": 0.07
+    }
+  },
+  {
+    "id": 2256,
+    "name": "Strike the Blood: Kingdom of the Valkyria",
+    "type": "OVA  ",
+    "episodes": 2,
+    "studio": "CONNECT",
+    "release_year": 2015,
+    "release_season": "Unknown",
+    "tags": "Action, Fantasy, Harem, Demons, Island, Magic, Urban Fantasy, Vampires, Based on a Light Novel, Nudity",
+    "actual_rating": 3.76,
+    "predictions": {
+      "lr": 3.42,
+      "dt": 3.46,
+      "mlp": 3.72
+    },
+    "errors": {
+      "lr": 0.34,
+      "dt": 0.3,
+      "mlp": 0.04
+    }
+  },
+  {
+    "id": 151,
+    "name": "Kizumonogatari Part 2: Nekketsu",
+    "type": "Movie",
+    "episodes": 12,
+    "studio": "SHAFT",
+    "release_year": 2016,
+    "release_season": "Unknown",
+    "tags": "Action, Ecchi, Psychological, Supernatural, Vampires, Based on a Light Novel, Explicit Violence",
+    "actual_rating": 4.29,
+    "predictions": {
+      "lr": 3.65,
+      "dt": 3.95,
+      "mlp": 4.14
+    },
+    "errors": {
+      "lr": 0.64,
+      "dt": 0.34,
+      "mlp": 0.15
+    }
+  },
+  {
+    "id": 2183,
+    "name": "Kuroko's Basketball: Oshaberi Demo Shimasen ka",
+    "type": "OVA  ",
+    "episodes": 1,
+    "studio": "Production I.G",
+    "release_year": 2014,
+    "release_season": "Unknown",
+    "tags": "Comedy, Shounen, Sports, Basketball, Recap, Based on a Manga",
+    "actual_rating": 3.77,
+    "predictions": {
+      "lr": 3.69,
+      "dt": 3.78,
+      "mlp": 4.07
+    },
+    "errors": {
+      "lr": 0.08,
+      "dt": 0.01,
+      "mlp": 0.3
+    }
+  },
+  {
+    "id": 12476,
+    "name": "Kimi no Machi nimo Ame wa Furu no Kai?",
+    "type": "Music",
+    "episodes": 12,
+    "studio": "Unknown",
+    "release_year": 2016,
+    "release_season": "Unknown",
+    "tags": "",
+    "actual_rating": 3.05,
+    "predictions": {
+      "lr": 3.21,
+      "dt": 3.21,
+      "mlp": 3.24
+    },
+    "errors": {
+      "lr": 0.16,
+      "dt": 0.16,
+      "mlp": 0.19
+    }
+  },
+  {
+    "id": 14619,
+    "name": "Kodansha Morning CM",
+    "type": "Other",
+    "episodes": 12,
+    "studio": "Unknown",
+    "release_year": 2011,
+    "release_season": "Unknown",
+    "tags": "Comedy, Cats, Commercials, Manga Industry, Otaku Culture, Promotional",
+    "actual_rating": 2.68,
+    "predictions": {
+      "lr": 3.14,
+      "dt": 3.07,
+      "mlp": 3.02
+    },
+    "errors": {
+      "lr": 0.46,
+      "dt": 0.39,
+      "mlp": 0.34
+    }
+  },
+  {
+    "id": 1694,
+    "name": "Naruto Shippuden Movie 3: The Will of Fire",
+    "type": "Movie",
+    "episodes": 12,
+    "studio": "Pierrot",
+    "release_year": 2009,
+    "release_season": "Unknown",
+    "tags": "Action, Shounen, Ninja, Based on a Manga",
+    "actual_rating": 3.84,
+    "predictions": {
+      "lr": 3.71,
+      "dt": 3.78,
+      "mlp": 3.83
+    },
+    "errors": {
+      "lr": 0.13,
+      "dt": 0.06,
+      "mlp": 0.01
+    }
+  },
+  {
+    "id": 6975,
+    "name": "Happy Lesson Advance",
+    "type": "TV   ",
+    "episodes": 13,
+    "studio": "Studio Hibari",
+    "release_year": 2003,
+    "release_season": "Summer",
+    "tags": "Comedy, Harem, Romance, Seinen, Based on a Manga",
+    "actual_rating": 3.4,
+    "predictions": {
+      "lr": 3.49,
+      "dt": 3.49,
+      "mlp": 3.42
+    },
+    "errors": {
+      "lr": 0.09,
+      "dt": 0.09,
+      "mlp": 0.02
+    }
+  },
+  {
+    "id": 9711,
+    "name": "Doukyuusei 2 Special: Sotsugyousei",
+    "type": "OVA  ",
+    "episodes": 3,
+    "studio": "IMAGIN",
+    "release_year": 1999,
+    "release_season": "Unknown",
+    "tags": "Ecchi, Romance, Panty Shots, Based on an Eroge, Based on a Visual Novel, Nudity",
+    "actual_rating": 3.24,
+    "predictions": {
+      "lr": 3.04,
+      "dt": 3.31,
+      "mlp": 3.14
+    },
+    "errors": {
+      "lr": 0.2,
+      "dt": 0.07,
+      "mlp": 0.1
+    }
+  },
+  {
+    "id": 8853,
+    "name": "Rilakkuma: Korilakkuma to Chairoikoguma no Happy Ice Cream",
+    "type": "Web  ",
+    "episodes": 1,
+    "studio": "Unknown",
+    "release_year": 2019,
+    "release_season": "Unknown",
+    "tags": "Animal Protagonists, Bears, No Dialogue, Non-Human Protagonists, Promotional, San-X Characters, Shorts",
+    "actual_rating": 3.29,
+    "predictions": {
+      "lr": 2.99,
+      "dt": 3.35,
+      "mlp": 3.48
+    },
+    "errors": {
+      "lr": 0.3,
+      "dt": 0.06,
+      "mlp": 0.19
+    }
+  },
+  {
+    "id": 1356,
+    "name": "My Hero Academia: Jump Festa 2016 Special",
+    "type": "Other",
+    "episodes": 12,
+    "studio": "Bones",
+    "release_year": 2016,
+    "release_season": "Unknown",
+    "tags": "Action, Comedy, Sci Fi, Shounen, Superheroes, Superpowers, Based on a Manga",
+    "actual_rating": 3.9,
+    "predictions": {
+      "lr": 3.7,
+      "dt": 3.78,
+      "mlp": 4.08
+    },
+    "errors": {
+      "lr": 0.2,
+      "dt": 0.12,
+      "mlp": 0.18
+    }
+  },
+  {
+    "id": 10508,
+    "name": "Shin Koihime Musou: Otome Tairan OVA Omake",
+    "type": "DVD S",
+    "episodes": 12,
+    "studio": "Unknown",
+    "release_year": 2011,
+    "release_season": "Unknown",
+    "tags": "",
+    "actual_rating": 3.2,
+    "predictions": {
+      "lr": 3.22,
+      "dt": 3.33,
+      "mlp": 3.35
+    },
+    "errors": {
+      "lr": 0.02,
+      "dt": 0.13,
+      "mlp": 0.15
+    }
+  },
+  {
+    "id": 3294,
+    "name": "Maria Watches Over Us Specials",
+    "type": "DVD S",
+    "episodes": 12,
+    "studio": "Studio DEEN",
+    "release_year": 2004,
+    "release_season": "Unknown",
+    "tags": "Comedy, GL, Shoujo-ai",
+    "actual_rating": 3.64,
+    "predictions": {
+      "lr": 3.3,
+      "dt": 3.31,
+      "mlp": 3.49
+    },
+    "errors": {
+      "lr": 0.34,
+      "dt": 0.33,
+      "mlp": 0.15
+    }
+  },
+  {
+    "id": 10495,
+    "name": "Tokyo Tribe 2",
+    "type": "TV   ",
+    "episodes": 13,
+    "studio": "MADHOUSE",
+    "release_year": 2006,
+    "release_season": "Fall ",
+    "tags": "Action, Seinen, Gangs, Based on a Manga, Explicit Sex,, Explicit Violence,, Mature Themes,, Physical Abuse,, Sexual Abuse",
+    "actual_rating": 3.19,
+    "predictions": {
+      "lr": 3.56,
+      "dt": 3.78,
+      "mlp": 3.71
+    },
+    "errors": {
+      "lr": 0.37,
+      "dt": 0.59,
+      "mlp": 0.52
+    }
+  },
+  {
+    "id": 380,
+    "name": "Code Geass Movie: Lelouch of the Re;surrection",
+    "type": "Movie",
+    "episodes": 12,
+    "studio": "Sunrise",
+    "release_year": 2019,
+    "release_season": "Unknown",
+    "tags": "Action, Drama, Mecha, Sci Fi, Real Robot, Superpowers, Original Work, Nudity,, Violence",
+    "actual_rating": 4.16,
+    "predictions": {
+      "lr": 3.8,
+      "dt": 3.5,
+      "mlp": 4.21
+    },
+    "errors": {
+      "lr": 0.36,
+      "dt": 0.66,
+      "mlp": 0.05
+    }
+  },
+  {
+    "id": 6171,
+    "name": "This Ugly Yet Beautiful World",
+    "type": "TV   ",
+    "episodes": 12,
+    "studio": "GAINAX",
+    "release_year": 2004,
+    "release_season": "Spring",
+    "tags": "Action, Romance, Sci Fi, Environmental, Sudden Girlfriend Appearance, Original Work, Nudity",
+    "actual_rating": 3.44,
+    "predictions": {
+      "lr": 3.34,
+      "dt": 3.31,
+      "mlp": 3.78
+    },
+    "errors": {
+      "lr": 0.1,
+      "dt": 0.13,
+      "mlp": 0.34
+    }
+  },
+  {
+    "id": 12190,
+    "name": "Controller of Controller",
+    "type": "Web  ",
+    "episodes": 1,
+    "studio": "Unknown",
+    "release_year": 2016,
+    "release_season": "Unknown",
+    "tags": "Shorts",
+    "actual_rating": 3.07,
+    "predictions": {
+      "lr": 3.08,
+      "dt": 3.18,
+      "mlp": 3.0
+    },
+    "errors": {
+      "lr": 0.01,
+      "dt": 0.11,
+      "mlp": 0.07
+    }
+  },
+  {
+    "id": 388,
+    "name": "Cross Game",
+    "type": "TV   ",
+    "episodes": 50,
+    "studio": "Synergy SP",
+    "release_year": 2009,
+    "release_season": "Spring",
+    "tags": "Drama, Shounen, Sports, Baseball, Childhood Friends, Death of a Loved One, Based on a Manga",
+    "actual_rating": 4.16,
+    "predictions": {
+      "lr": 3.71,
+      "dt": 3.82,
+      "mlp": 4.07
+    },
+    "errors": {
+      "lr": 0.45,
+      "dt": 0.34,
+      "mlp": 0.09
+    }
+  },
+  {
+    "id": 4155,
+    "name": "Resident Evil: Degeneration",
+    "type": "Movie",
+    "episodes": 12,
+    "studio": "Digital Frontier",
+    "release_year": 2008,
+    "release_season": "Unknown",
+    "tags": "Action, Horror, Sci Fi, Pandemic, Zombies, Based on a Video Game, CG Animation, Violence",
+    "actual_rating": 3.57,
+    "predictions": {
+      "lr": 3.33,
+      "dt": 3.5,
+      "mlp": 3.3
+    },
+    "errors": {
+      "lr": 0.24,
+      "dt": 0.07,
+      "mlp": 0.27
+    }
+  },
+  {
+    "id": 8167,
+    "name": "Nihon Meisaku Douwa Series: Akai Tori no Kokoro",
+    "type": "TV   ",
+    "episodes": 26,
+    "studio": "Shin-Ei Animation",
+    "release_year": 1979,
+    "release_season": "Unknown",
+    "tags": "Adventure, Fantasy, Family Friendly",
+    "actual_rating": 3.33,
+    "predictions": {
+      "lr": 3.33,
+      "dt": 3.31,
+      "mlp": 3.32
+    },
+    "errors": {
+      "lr": 0.0,
+      "dt": 0.02,
+      "mlp": 0.01
+    }
+  },
+  {
+    "id": 1656,
+    "name": "Tales of Symphonia the Animation: Tethe'alla Episode",
+    "type": "OVA  ",
+    "episodes": 4,
+    "studio": "ufotable",
+    "release_year": 2010,
+    "release_season": "Unknown",
+    "tags": "Action, Adventure, Fantasy, Magic, Swordplay, Based on a Video Game",
+    "actual_rating": 3.84,
+    "predictions": {
+      "lr": 3.39,
+      "dt": 3.31,
+      "mlp": 3.67
+    },
+    "errors": {
+      "lr": 0.45,
+      "dt": 0.53,
+      "mlp": 0.17
+    }
+  },
+  {
+    "id": 13893,
+    "name": "Nomura Securities x Taka no Tsume: NISA! CM",
+    "type": "Other",
+    "episodes": 12,
+    "studio": "DLE",
+    "release_year": 2014,
+    "release_season": "Unknown",
+    "tags": "Commercials, Promotional, Short Episodes, Flash Animation",
+    "actual_rating": 2.86,
+    "predictions": {
+      "lr": 3.0,
+      "dt": 3.13,
+      "mlp": 3.04
+    },
+    "errors": {
+      "lr": 0.14,
+      "dt": 0.27,
+      "mlp": 0.18
+    }
+  },
+  {
+    "id": 9549,
+    "name": "ORESAMA: Ginga",
+    "type": "Music",
+    "episodes": 12,
+    "studio": "Unknown",
+    "release_year": 2016,
+    "release_season": "Unknown",
+    "tags": "Sci Fi",
+    "actual_rating": 3.25,
+    "predictions": {
+      "lr": 3.21,
+      "dt": 3.21,
+      "mlp": 3.29
+    },
+    "errors": {
+      "lr": 0.04,
+      "dt": 0.04,
+      "mlp": 0.04
+    }
+  },
+  {
+    "id": 8632,
+    "name": "Fojiao Donghua: Dashi Zhi Pusa Nianfo Yuantong Zhang",
+    "type": "Other",
+    "episodes": 12,
+    "studio": "Unknown",
+    "release_year": 2012,
+    "release_season": "Unknown",
+    "tags": "Drama, Buddhism, Chinese Animation, Religion",
+    "actual_rating": 3.31,
+    "predictions": {
+      "lr": 3.6,
+      "dt": 3.39,
+      "mlp": 3.49
+    },
+    "errors": {
+      "lr": 0.29,
+      "dt": 0.08,
+      "mlp": 0.18
+    }
+  },
+  {
+    "id": 11198,
+    "name": "Madonna",
+    "type": "OVA  ",
+    "episodes": 2,
+    "studio": "Toei Animation",
+    "release_year": 1988,
+    "release_season": "Unknown",
+    "tags": "Comedy, Seinen, Sports, Delinquents, Rugby, School Life, Teaching, Based on a Manga, Nudity",
+    "actual_rating": 3.15,
+    "predictions": {
+      "lr": 3.37,
+      "dt": 3.19,
+      "mlp": 3.13
+    },
+    "errors": {
+      "lr": 0.22,
+      "dt": 0.04,
+      "mlp": 0.02
+    }
+  },
+  {
+    "id": 7734,
+    "name": "Capsule Boy",
+    "type": "TV   ",
+    "episodes": 26,
+    "studio": "Unknown",
+    "release_year": 2016,
+    "release_season": "Unknown",
+    "tags": "Sci Fi, Family Friendly, Korean Animation, Proxy Battles, CG Animation, Original Work",
+    "actual_rating": 3.35,
+    "predictions": {
+      "lr": 3.32,
+      "dt": 3.33,
+      "mlp": 3.2
+    },
+    "errors": {
+      "lr": 0.03,
+      "dt": 0.02,
+      "mlp": 0.15
+    }
+  },
+  {
+    "id": 10311,
+    "name": "The Nighthawk Star",
+    "type": "Movie",
+    "episodes": 12,
+    "studio": "Unknown",
+    "release_year": 2013,
+    "release_season": "Unknown",
+    "tags": "Fantasy, Shorts",
+    "actual_rating": 3.21,
+    "predictions": {
+      "lr": 3.26,
+      "dt": 3.09,
+      "mlp": 3.18
+    },
+    "errors": {
+      "lr": 0.05,
+      "dt": 0.12,
+      "mlp": 0.03
+    }
+  },
+  {
+    "id": 1041,
+    "name": "Xie Wang Zhui Qi Zhi Yishi Qingcheng",
+    "type": "Web  ",
+    "episodes": 12,
+    "studio": "BigFireBird",
+    "release_year": 2020,
+    "release_season": "Unknown",
+    "tags": "Action, Comedy, Drama, Fantasy, Romance, Ancient China, Chinese Animation, Cultivation, Isekai, Martial Arts, Xianxia, Based on a Web Novel",
+    "actual_rating": 3.96,
+    "predictions": {
+      "lr": 3.82,
+      "dt": 3.87,
+      "mlp": 4.04
+    },
+    "errors": {
+      "lr": 0.14,
+      "dt": 0.09,
+      "mlp": 0.08
+    }
+  },
+  {
+    "id": 5722,
+    "name": "Little Nemo: Adventures in Slumberland Pilot",
+    "type": "Other",
+    "episodes": 12,
+    "studio": "TMS Entertainment",
+    "release_year": 1980,
+    "release_season": "Unknown",
+    "tags": "Adventure, Fantasy, Dream World, Family Friendly, Shorts",
+    "actual_rating": 3.46,
+    "predictions": {
+      "lr": 3.14,
+      "dt": 3.31,
+      "mlp": 3.35
+    },
+    "errors": {
+      "lr": 0.32,
+      "dt": 0.15,
+      "mlp": 0.11
+    }
+  },
+  {
+    "id": 9335,
+    "name": "Battle Spirits: Brave",
+    "type": "TV   ",
+    "episodes": 50,
+    "studio": "Sunrise",
+    "release_year": 2010,
+    "release_season": "Summer",
+    "tags": "Time Travel, Based on a Card Game",
+    "actual_rating": 3.27,
+    "predictions": {
+      "lr": 3.46,
+      "dt": 3.31,
+      "mlp": 3.53
+    },
+    "errors": {
+      "lr": 0.19,
+      "dt": 0.04,
+      "mlp": 0.26
+    }
+  },
+  {
+    "id": 8967,
+    "name": "Neko mo, Ondake",
+    "type": "TV   ",
+    "episodes": 12,
+    "studio": "Studio! Cucuri",
+    "release_year": 2016,
+    "release_season": "Spring",
+    "tags": "Slice of Life, Cats, Family Life, Historical, Island, Short Episodes, Based on a Manga",
+    "actual_rating": 3.29,
+    "predictions": {
+      "lr": 3.36,
+      "dt": 2.98,
+      "mlp": 2.84
+    },
+    "errors": {
+      "lr": 0.07,
+      "dt": 0.31,
+      "mlp": 0.45
+    }
+  },
+  {
+    "id": 567,
+    "name": "IDOLiSH7: Second BEAT!",
+    "type": "TV   ",
+    "episodes": 15,
+    "studio": "TROYCA",
+    "release_year": 2020,
+    "release_season": "Spring",
+    "tags": "Drama, Idols, Music, Showbiz, Based on a Mobile Game",
+    "actual_rating": 4.1,
+    "predictions": {
+      "lr": 3.51,
+      "dt": 3.31,
+      "mlp": 3.65
+    },
+    "errors": {
+      "lr": 0.59,
+      "dt": 0.79,
+      "mlp": 0.45
+    }
+  },
+  {
+    "id": 4931,
+    "name": "Jiok",
+    "type": "Movie",
+    "episodes": 12,
+    "studio": "Studio Dadashow",
+    "release_year": 2006,
+    "release_season": "Unknown",
+    "tags": "Drama, Fantasy, Horror, Korean Animation",
+    "actual_rating": 3.51,
+    "predictions": {
+      "lr": 3.57,
+      "dt": 3.5,
+      "mlp": 3.58
+    },
+    "errors": {
+      "lr": 0.06,
+      "dt": 0.01,
+      "mlp": 0.07
+    }
+  },
+  {
+    "id": 12907,
+    "name": "Elf Princess Rane",
+    "type": "OVA  ",
+    "episodes": 2,
+    "studio": "Dangun Pictures",
+    "release_year": 1995,
+    "release_season": "Unknown",
+    "tags": "Action, Adventure, Comedy, Fantasy, Elves, Non-Human Protagonists, Royalty, Treasure Hunters, Nudity",
+    "actual_rating": 3.0,
+    "predictions": {
+      "lr": 3.23,
+      "dt": 3.31,
+      "mlp": 3.22
+    },
+    "errors": {
+      "lr": 0.23,
+      "dt": 0.31,
+      "mlp": 0.22
+    }
+  },
+  {
+    "id": 7633,
+    "name": "Japan Media Arts Festival 2020 Introduction Animation",
+    "type": "Other",
+    "episodes": 12,
+    "studio": "Suspenders",
+    "release_year": 2020,
+    "release_season": "Unknown",
+    "tags": "Abstract, No Dialogue, Promotional",
+    "actual_rating": 3.36,
+    "predictions": {
+      "lr": 3.05,
+      "dt": 3.31,
+      "mlp": 3.33
+    },
+    "errors": {
+      "lr": 0.31,
+      "dt": 0.05,
+      "mlp": 0.03
+    }
+  }
+]

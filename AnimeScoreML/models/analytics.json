@@ -1,0 +1,1335 @@
+{
+  "status": "ready",
+  "dataset_info": {
+    "total_raw": 18495,
+    "with_rating": 15364,
+    "missing_rating": 3131,
+    "train_size": 12291,
+    "test_size": 3073,
+    "features_count": 106,
+    "feature_names": [
+      "Episodes",
+      "Release_year",
+      "Type_DVD S",
+      "Type_Movie",
+      "Type_Music",
+      "Type_OVA  ",
+      "Type_Other",
+      "Type_TV   ",
+      "Type_TV Sp",
+      "Type_Web  ",
+      "Studio_clean_8-Bit",
+      "Studio_clean_A-1 Pictures",
+      "Studio_clean_AIC",
+      "Studio_clean_ARMS",
+      "Studio_clean_Actas",
+      "Studio_clean_Ajia-do",
+      "Studio_clean_Artland",
+      "Studio_clean_Ashi Productions",
+      "Studio_clean_Bones",
+      "Studio_clean_Brain's Base",
+      "Studio_clean_CoMix Wave Films",
+      "Studio_clean_DLE",
+      "Studio_clean_Doga Kobo",
+      "Studio_clean_GAINAX",
+      "Studio_clean_GONZO",
+      "Studio_clean_Gallop",
+      "Studio_clean_Group TAC",
+      "Studio_clean_J.C.Staff",
+      "Studio_clean_Kyoto Animation",
+      "Studio_clean_LIDEN FILMS",
+      "Studio_clean_Lerche",
+      "Studio_clean_MADHOUSE",
+      "Studio_clean_MAPPA",
+      "Studio_clean_Magic Bus",
+      "Studio_clean_Nippon Animation",
+      "Studio_clean_OLM",
+      "Studio_clean_Other",
+      "Studio_clean_P.A. WORKS",
+      "Studio_clean_Pierrot",
+      "Studio_clean_Production I.G",
+      "Studio_clean_SATELIGHT",
+      "Studio_clean_SHAFT",
+      "Studio_clean_SILVER LINK.",
+      "Studio_clean_Seven Arcs",
+      "Studio_clean_Shin-Ei Animation",
+      "Studio_clean_Studio 4°C",
+      "Studio_clean_Studio Comet",
+      "Studio_clean_Studio DEEN",
+      "Studio_clean_Studio Ghibli",
+      "Studio_clean_Studio Hibari",
+      "Studio_clean_Sunrise",
+      "Studio_clean_TMS Entertainment",
+      "Studio_clean_Tatsunoko Production",
+      "Studio_clean_Tezuka Productions",
+      "Studio_clean_Toei Animation",
+      "Studio_clean_Unknown",
+      "Studio_clean_WIT Studio",
+      "Studio_clean_XEBEC",
+      "Studio_clean_Zexcs",
+      "Studio_clean_feel.",
+      "Studio_clean_ufotable",
+      "Release_season_Fall ",
+      "Release_season_Spring",
+      "Release_season_Summer",
+      "Release_season_Unknown",
+      "Release_season_Winter",
+      "tag_Comedy",
+      "tag_Based on a Manga",
+      "tag_Action",
+      "tag_Fantasy",
+      "tag_Sci Fi",
+      "tag_Original Work",
+      "tag_Shounen",
+      "tag_Non-Human Protagonists",
+      "tag_Family Friendly",
+      "tag_Short Episodes",
+      "tag_Shorts",
+      "tag_Drama",
+      "tag_Adventure",
+      "tag_Romance",
+      "tag_School Life",
+      "tag_Slice of Life",
+      "tag_Animal Protagonists",
+      "tag_Seinen",
+      "tag_Supernatural",
+      "tag_Magic",
+      "tag_CG Animation",
+      "tag_Mecha",
+      "tag_Based on a Light Novel",
+      "tag_Ecchi",
+      "tag_Promotional",
+      "tag_Violence",
+      "tag_Anthropomorphic",
+      "tag_Superpowers",
+      "tag_Sports",
+      "tag_Vocaloid",
+      "tag_Chinese Animation",
+      "tag_Historical",
+      "tag_Nudity",
+      "tag_Based on a Video Game",
+      "tag_Music",
+      "tag_Mature Themes",
+      "tag_Chibi",
+      "tag_Abstract",
+      "tag_Parody",
+      "tag_No Dialogue"
+    ]
+  },
+  "metrics": {
+    "baseline": {
+      "mae": 0.3035,
+      "rmse": 0.4015,
+      "r2": -0.0
+    },
+    "lr": {
+      "mae": 0.2449,
+      "rmse": 0.3218,
+      "r2": 0.3578,
+      "train_time": 0.068,
+      "pred_time": 0.0001
+    },
+    "dt": {
+      "mae": 0.2504,
+      "rmse": 0.3322,
+      "r2": 0.3155,
+      "train_time": 0.142,
+      "pred_time": 0.0027
+    },
+    "mlp": {
+      "mae": 0.2183,
+      "rmse": 0.2941,
+      "r2": 0.4635,
+      "train_time": 7.129,
+      "pred_time": 0.0012
+    }
+  },
+  "history_mlp": [
+    {
+      "epoch": 1,
+      "train_loss": 1.2232,
+      "val_loss": 0.1566
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.19,
+      "val_loss": 0.1625
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1666,
+      "val_loss": 0.1352
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1565,
+      "val_loss": 0.1536
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.1433,
+      "val_loss": 0.148
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.1366,
+      "val_loss": 0.1039
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.1284,
+      "val_loss": 0.1266
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.1226,
+      "val_loss": 0.1041
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.1182,
+      "val_loss": 0.107
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.1091,
+      "val_loss": 0.0958
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.1068,
+      "val_loss": 0.1024
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.1055,
+      "val_loss": 0.1042
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.098,
+      "val_loss": 0.1115
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.0973,
+      "val_loss": 0.1
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.0943,
+      "val_loss": 0.1064
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.0906,
+      "val_loss": 0.1001
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.0889,
+      "val_loss": 0.0904
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.0881,
+      "val_loss": 0.0954
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.0848,
+      "val_loss": 0.0997
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.0834,
+      "val_loss": 0.0873
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.0814,
+      "val_loss": 0.087
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.0802,
+      "val_loss": 0.0926
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.0799,
+      "val_loss": 0.0897
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.0771,
+      "val_loss": 0.0971
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.0779,
+      "val_loss": 0.0872
+    },
+    {
+      "epoch": 26,
+      "train_loss": 0.0769,
+      "val_loss": 0.0869
+    },
+    {
+      "epoch": 27,
+      "train_loss": 0.0749,
+      "val_loss": 0.0885
+    },
+    {
+      "epoch": 28,
+      "train_loss": 0.0759,
+      "val_loss": 0.0907
+    },
+    {
+      "epoch": 29,
+      "train_loss": 0.0762,
+      "val_loss": 0.0934
+    },
+    {
+      "epoch": 30,
+      "train_loss": 0.0742,
+      "val_loss": 0.0876
+    },
+    {
+      "epoch": 31,
+      "train_loss": 0.0768,
+      "val_loss": 0.086
+    },
+    {
+      "epoch": 32,
+      "train_loss": 0.0739,
+      "val_loss": 0.0897
+    },
+    {
+      "epoch": 33,
+      "train_loss": 0.0751,
+      "val_loss": 0.0888
+    },
+    {
+      "epoch": 34,
+      "train_loss": 0.0728,
+      "val_loss": 0.0862
+    },
+    {
+      "epoch": 35,
+      "train_loss": 0.0746,
+      "val_loss": 0.0865
+    }
+  ],
+  "rating_distribution": [
+    {
+      "range": "1.0-1.5",
+      "count": 2,
+      "rating": 1.25
+    },
+    {
+      "range": "1.5-2.0",
+      "count": 4,
+      "rating": 1.75
+    },
+    {
+      "range": "2.0-2.5",
+      "count": 71,
+      "rating": 2.25
+    },
+    {
+      "range": "2.5-3.0",
+      "count": 389,
+      "rating": 2.75
+    },
+    {
+      "range": "3.0-3.5",
+      "count": 1553,
+      "rating": 3.25
+    },
+    {
+      "range": "3.5-4.0",
+      "count": 873,
+      "rating": 3.75
+    },
+    {
+      "range": "4.0-4.5",
+      "count": 175,
+      "rating": 4.25
+    },
+    {
+      "range": "4.5-5.0",
+      "count": 5,
+      "rating": 4.75
+    }
+  ],
+  "scatter_data": [
+    {
+      "actual": 2.42,
+      "lr": 3.13,
+      "dt": 3.13,
+      "mlp": 2.82
+    },
+    {
+      "actual": 2.56,
+      "lr": 3.22,
+      "dt": 2.98,
+      "mlp": 2.96
+    },
+    {
+      "actual": 2.69,
+      "lr": 3.18,
+      "dt": 3.07,
+      "mlp": 3.11
+    },
+    {
+      "actual": 2.79,
+      "lr": 3.15,
+      "dt": 3.18,
+      "mlp": 3.33
+    },
+    {
+      "actual": 2.86,
+      "lr": 3.36,
+      "dt": 3.19,
+      "mlp": 3.03
+    },
+    {
+      "actual": 2.87,
+      "lr": 3.28,
+      "dt": 3.21,
+      "mlp": 3.37
+    },
+    {
+      "actual": 2.91,
+      "lr": 3.16,
+      "dt": 3.08,
+      "mlp": 3.05
+    },
+    {
+      "actual": 2.94,
+      "lr": 3.08,
+      "dt": 3.08,
+      "mlp": 2.98
+    },
+    {
+      "actual": 2.94,
+      "lr": 3.29,
+      "dt": 3.31,
+      "mlp": 3.02
+    },
+    {
+      "actual": 2.99,
+      "lr": 3.32,
+      "dt": 3.31,
+      "mlp": 3.23
+    },
+    {
+      "actual": 2.99,
+      "lr": 3.09,
+      "dt": 3.08,
+      "mlp": 3.01
+    },
+    {
+      "actual": 2.99,
+      "lr": 3.11,
+      "dt": 3.36,
+      "mlp": 3.44
+    },
+    {
+      "actual": 3.02,
+      "lr": 2.77,
+      "dt": 3.05,
+      "mlp": 2.53
+    },
+    {
+      "actual": 3.09,
+      "lr": 3.09,
+      "dt": 3.31,
+      "mlp": 3.06
+    },
+    {
+      "actual": 3.09,
+      "lr": 2.95,
+      "dt": 2.94,
+      "mlp": 2.89
+    },
+    {
+      "actual": 3.11,
+      "lr": 3.09,
+      "dt": 3.08,
+      "mlp": 2.95
+    },
+    {
+      "actual": 3.12,
+      "lr": 3.37,
+      "dt": 3.31,
+      "mlp": 3.12
+    },
+    {
+      "actual": 3.12,
+      "lr": 3.39,
+      "dt": 3.31,
+      "mlp": 3.26
+    },
+    {
+      "actual": 3.17,
+      "lr": 3.2,
+      "dt": 3.21,
+      "mlp": 3.2
+    },
+    {
+      "actual": 3.19,
+      "lr": 3.37,
+      "dt": 3.58,
+      "mlp": 3.46
+    },
+    {
+      "actual": 3.19,
+      "lr": 3.2,
+      "dt": 3.08,
+      "mlp": 3.21
+    },
+    {
+      "actual": 3.19,
+      "lr": 3.46,
+      "dt": 3.78,
+      "mlp": 3.3
+    },
+    {
+      "actual": 3.21,
+      "lr": 3.13,
+      "dt": 3.13,
+      "mlp": 3.18
+    },
+    {
+      "actual": 3.23,
+      "lr": 3.08,
+      "dt": 3.08,
+      "mlp": 3.18
+    },
+    {
+      "actual": 3.25,
+      "lr": 3.36,
+      "dt": 2.98,
+      "mlp": 3.02
+    },
+    {
+      "actual": 3.26,
+      "lr": 3.26,
+      "dt": 3.36,
+      "mlp": 3.31
+    },
+    {
+      "actual": 3.27,
+      "lr": 3.12,
+      "dt": 3.5,
+      "mlp": 3.18
+    },
+    {
+      "actual": 3.28,
+      "lr": 3.29,
+      "dt": 3.31,
+      "mlp": 3.29
+    },
+    {
+      "actual": 3.29,
+      "lr": 3.12,
+      "dt": 3.16,
+      "mlp": 3.23
+    },
+    {
+      "actual": 3.29,
+      "lr": 3.49,
+      "dt": 3.31,
+      "mlp": 3.47
+    },
+    {
+      "actual": 3.29,
+      "lr": 3.14,
+      "dt": 3.31,
+      "mlp": 3.39
+    },
+    {
+      "actual": 3.29,
+      "lr": 3.37,
+      "dt": 3.46,
+      "mlp": 3.32
+    },
+    {
+      "actual": 3.29,
+      "lr": 3.15,
+      "dt": 3.36,
+      "mlp": 3.37
+    },
+    {
+      "actual": 3.31,
+      "lr": 3.53,
+      "dt": 3.31,
+      "mlp": 3.6
+    },
+    {
+      "actual": 3.31,
+      "lr": 2.97,
+      "dt": 3.35,
+      "mlp": 3.41
+    },
+    {
+      "actual": 3.31,
+      "lr": 3.79,
+      "dt": 3.67,
+      "mlp": 3.58
+    },
+    {
+      "actual": 3.32,
+      "lr": 3.26,
+      "dt": 3.19,
+      "mlp": 3.19
+    },
+    {
+      "actual": 3.34,
+      "lr": 3.37,
+      "dt": 3.31,
+      "mlp": 3.5
+    },
+    {
+      "actual": 3.35,
+      "lr": 3.24,
+      "dt": 3.33,
+      "mlp": 3.36
+    },
+    {
+      "actual": 3.35,
+      "lr": 3.16,
+      "dt": 3.16,
+      "mlp": 3.22
+    },
+    {
+      "actual": 3.35,
+      "lr": 3.33,
+      "dt": 3.31,
+      "mlp": 3.44
+    },
+    {
+      "actual": 3.36,
+      "lr": 3.38,
+      "dt": 3.18,
+      "mlp": 3.45
+    },
+    {
+      "actual": 3.37,
+      "lr": 3.3,
+      "dt": 3.05,
+      "mlp": 3.3
+    },
+    {
+      "actual": 3.37,
+      "lr": 3.38,
+      "dt": 3.31,
+      "mlp": 3.69
+    },
+    {
+      "actual": 3.37,
+      "lr": 3.59,
+      "dt": 3.39,
+      "mlp": 3.57
+    },
+    {
+      "actual": 3.39,
+      "lr": 3.32,
+      "dt": 3.31,
+      "mlp": 3.49
+    },
+    {
+      "actual": 3.39,
+      "lr": 3.18,
+      "dt": 3.31,
+      "mlp": 3.18
+    },
+    {
+      "actual": 3.4,
+      "lr": 3.27,
+      "dt": 3.31,
+      "mlp": 3.29
+    },
+    {
+      "actual": 3.42,
+      "lr": 3.08,
+      "dt": 3.31,
+      "mlp": 3.3
+    },
+    {
+      "actual": 3.43,
+      "lr": 3.62,
+      "dt": 3.5,
+      "mlp": 3.34
+    },
+    {
+      "actual": 3.45,
+      "lr": 3.29,
+      "dt": 3.37,
+      "mlp": 3.45
+    },
+    {
+      "actual": 3.45,
+      "lr": 3.23,
+      "dt": 3.31,
+      "mlp": 3.33
+    },
+    {
+      "actual": 3.46,
+      "lr": 3.19,
+      "dt": 3.13,
+      "mlp": 3.19
+    },
+    {
+      "actual": 3.47,
+      "lr": 3.51,
+      "dt": 3.49,
+      "mlp": 3.58
+    },
+    {
+      "actual": 3.47,
+      "lr": 3.48,
+      "dt": 3.46,
+      "mlp": 3.48
+    },
+    {
+      "actual": 3.49,
+      "lr": 3.27,
+      "dt": 3.16,
+      "mlp": 3.17
+    },
+    {
+      "actual": 3.49,
+      "lr": 3.43,
+      "dt": 3.31,
+      "mlp": 3.61
+    },
+    {
+      "actual": 3.54,
+      "lr": 3.17,
+      "dt": 3.16,
+      "mlp": 3.14
+    },
+    {
+      "actual": 3.55,
+      "lr": 3.32,
+      "dt": 3.5,
+      "mlp": 3.2
+    },
+    {
+      "actual": 3.57,
+      "lr": 3.34,
+      "dt": 3.19,
+      "mlp": 3.31
+    },
+    {
+      "actual": 3.64,
+      "lr": 3.31,
+      "dt": 3.33,
+      "mlp": 3.53
+    },
+    {
+      "actual": 3.65,
+      "lr": 3.6,
+      "dt": 3.78,
+      "mlp": 3.8
+    },
+    {
+      "actual": 3.67,
+      "lr": 3.34,
+      "dt": 3.31,
+      "mlp": 3.36
+    },
+    {
+      "actual": 3.68,
+      "lr": 3.8,
+      "dt": 3.49,
+      "mlp": 3.84
+    },
+    {
+      "actual": 3.7,
+      "lr": 3.46,
+      "dt": 3.19,
+      "mlp": 3.7
+    },
+    {
+      "actual": 3.7,
+      "lr": 3.14,
+      "dt": 3.31,
+      "mlp": 3.11
+    },
+    {
+      "actual": 3.71,
+      "lr": 3.41,
+      "dt": 3.5,
+      "mlp": 3.59
+    },
+    {
+      "actual": 3.72,
+      "lr": 3.52,
+      "dt": 3.5,
+      "mlp": 3.62
+    },
+    {
+      "actual": 3.76,
+      "lr": 3.5,
+      "dt": 3.5,
+      "mlp": 3.65
+    },
+    {
+      "actual": 3.78,
+      "lr": 3.61,
+      "dt": 3.87,
+      "mlp": 4.17
+    },
+    {
+      "actual": 3.81,
+      "lr": 3.68,
+      "dt": 3.78,
+      "mlp": 3.94
+    },
+    {
+      "actual": 3.81,
+      "lr": 3.95,
+      "dt": 3.69,
+      "mlp": 4.01
+    },
+    {
+      "actual": 3.91,
+      "lr": 3.83,
+      "dt": 3.49,
+      "mlp": 3.86
+    },
+    {
+      "actual": 3.99,
+      "lr": 3.46,
+      "dt": 3.49,
+      "mlp": 3.57
+    },
+    {
+      "actual": 4.02,
+      "lr": 3.71,
+      "dt": 3.78,
+      "mlp": 3.87
+    },
+    {
+      "actual": 4.03,
+      "lr": 3.58,
+      "dt": 3.87,
+      "mlp": 4.16
+    },
+    {
+      "actual": 4.12,
+      "lr": 3.63,
+      "dt": 3.87,
+      "mlp": 4.06
+    },
+    {
+      "actual": 4.13,
+      "lr": 3.79,
+      "dt": 3.78,
+      "mlp": 4.34
+    },
+    {
+      "actual": 4.21,
+      "lr": 3.75,
+      "dt": 3.78,
+      "mlp": 4.18
+    },
+    {
+      "actual": 4.33,
+      "lr": 3.97,
+      "dt": 3.78,
+      "mlp": 4.33
+    }
+  ],
+  "lr_importance": [
+    {
+      "feature": "tag_Shorts",
+      "weight": -0.2089
+    },
+    {
+      "feature": "tag_Chinese Animation",
+      "weight": 0.2018
+    },
+    {
+      "feature": "tag_Short Episodes",
+      "weight": -0.1696
+    },
+    {
+      "feature": "tag_Drama",
+      "weight": 0.1458
+    },
+    {
+      "feature": "tag_Based on a Light Novel",
+      "weight": 0.1353
+    },
+    {
+      "feature": "Type_Movie",
+      "weight": 0.1209
+    },
+    {
+      "feature": "tag_Abstract",
+      "weight": -0.1115
+    },
+    {
+      "feature": "tag_Ecchi",
+      "weight": -0.1087
+    },
+    {
+      "feature": "tag_Shounen",
+      "weight": 0.1044
+    },
+    {
+      "feature": "tag_Based on a Manga",
+      "weight": 0.1018
+    },
+    {
+      "feature": "tag_Promotional",
+      "weight": -0.1017
+    },
+    {
+      "feature": "Studio_clean_Unknown",
+      "weight": -0.0954
+    },
+    {
+      "feature": "Studio_clean_Other",
+      "weight": -0.0944
+    },
+    {
+      "feature": "Release_year",
+      "weight": 0.0844
+    },
+    {
+      "feature": "Type_Music",
+      "weight": -0.0833
+    }
+  ],
+  "dt_splits": [
+    {
+      "depth": 0,
+      "path": "Корень",
+      "feature": "Studio_clean_Unknown",
+      "threshold": 0.5,
+      "value": 3.355
+    },
+    {
+      "depth": 1,
+      "path": "Корень -> Лево",
+      "feature": "tag_Short Episodes",
+      "threshold": 0.5,
+      "value": 3.428
+    },
+    {
+      "depth": 2,
+      "path": "Корень -> Лево -> Лево",
+      "feature": "tag_Based on a Manga",
+      "threshold": 0.5,
+      "value": 3.46
+    },
+    {
+      "depth": 3,
+      "path": "Корень -> Лево -> Лево -> Лево",
+      "feature": "tag_Based on a Light Novel",
+      "threshold": 0.5,
+      "value": 3.396
+    },
+    {
+      "depth": 3,
+      "path": "Корень -> Лево -> Лево -> Право",
+      "feature": "Release_year",
+      "threshold": -0.061,
+      "value": 3.576
+    },
+    {
+      "depth": 2,
+      "path": "Корень -> Лево -> Право",
+      "feature": "tag_Chinese Animation",
+      "threshold": 0.5,
+      "value": 3.191
+    },
+    {
+      "depth": 3,
+      "path": "Корень -> Лево -> Право -> Лево",
+      "feature": "Episodes",
+      "threshold": 0.044,
+      "value": 3.157
+    },
+    {
+      "depth": 3,
+      "path": "Корень -> Лево -> Право -> Право",
+      "feature": "Release_year",
+      "threshold": 0.683,
+      "value": 3.681
+    },
+    {
+      "depth": 1,
+      "path": "Корень -> Право",
+      "feature": "tag_Shorts",
+      "threshold": 0.5,
+      "value": 3.171
+    },
+    {
+      "depth": 2,
+      "path": "Корень -> Право -> Лево",
+      "feature": "tag_Chinese Animation",
+      "threshold": 0.5,
+      "value": 3.23
+    },
+    {
+      "depth": 3,
+      "path": "Корень -> Право -> Лево -> Лево",
+      "feature": "Type_Music",
+      "threshold": 0.5,
+      "value": 3.212
+    },
+    {
+      "depth": 3,
+      "path": "Корень -> Право -> Лево -> Право",
+      "feature": "Release_year",
+      "threshold": 0.84,
+      "value": 3.518
+    },
+    {
+      "depth": 2,
+      "path": "Корень -> Право -> Право",
+      "feature": "Release_year",
+      "threshold": 0.362,
+      "value": 2.976
+    },
+    {
+      "depth": 3,
+      "path": "Корень -> Право -> Право -> Лево",
+      "feature": "tag_Nudity",
+      "threshold": 0.5,
+      "value": 2.902
+    },
+    {
+      "depth": 3,
+      "path": "Корень -> Право -> Право -> Право",
+      "feature": "Release_year",
+      "threshold": 0.547,
+      "value": 3.108
+    }
+  ],
+  "presets": [
+    {
+      "id": 15017,
+      "name": "Armor Shop for Ladies & Gentlemen II",
+      "type": "TV   ",
+      "episodes": 12,
+      "studio": "Imagica Imageworks",
+      "release_year": 2021,
+      "release_season": "Winter",
+      "tags": "Comedy, Ecchi, Fantasy, RPG, Short Episodes, Work Life, Based on a 4-Koma Manga, Based on a Manga",
+      "actual_rating": 2.49,
+      "predictions": {
+        "lr": 3.21,
+        "dt": 2.98,
+        "mlp": 2.71
+      },
+      "errors": {
+        "lr": 0.72,
+        "dt": 0.49,
+        "mlp": 0.22
+      }
+    },
+    {
+      "id": 10364,
+      "name": "Osamake: Romcom Where The Childhood Friend Won't Lose",
+      "type": "TV   ",
+      "episodes": 12,
+      "studio": "Doga Kobo",
+      "release_year": 2021,
+      "release_season": "Spring",
+      "tags": "Comedy, Drama, Harem, Romance, Childhood Friends, Revenge, School Life, Based on a Light Novel",
+      "actual_rating": 3.2,
+      "predictions": {
+        "lr": 3.8,
+        "dt": 3.69,
+        "mlp": 3.98
+      },
+      "errors": {
+        "lr": 0.6,
+        "dt": 0.49,
+        "mlp": 0.78
+      }
+    },
+    {
+      "id": 4129,
+      "name": "Bakugan: Geogan Rising",
+      "type": "TV   ",
+      "episodes": 12,
+      "studio": "TMS Entertainment",
+      "release_year": 2021,
+      "release_season": "Winter",
+      "tags": "Family Friendly, Proxy Battles",
+      "actual_rating": 3.57,
+      "predictions": {
+        "lr": 3.5,
+        "dt": 3.31,
+        "mlp": 3.35
+      },
+      "errors": {
+        "lr": 0.07,
+        "dt": 0.26,
+        "mlp": 0.22
+      }
+    },
+    {
+      "id": 4834,
+      "name": "Hetalia: World Stars",
+      "type": "TV   ",
+      "episodes": 12,
+      "studio": "Studio DEEN",
+      "release_year": 2021,
+      "release_season": "Spring",
+      "tags": "Comedy, Anthropomorphic, Gag, Historical, Non-Human Protagonists, Parody, Political, Satire, Based on a Manga",
+      "actual_rating": 3.52,
+      "predictions": {
+        "lr": 3.59,
+        "dt": 3.78,
+        "mlp": 3.95
+      },
+      "errors": {
+        "lr": 0.07,
+        "dt": 0.26,
+        "mlp": 0.43
+      }
+    },
+    {
+      "id": 89,
+      "name": "Horimiya",
+      "type": "TV   ",
+      "episodes": 13,
+      "studio": "CloverWorks",
+      "release_year": 2021,
+      "release_season": "Winter",
+      "tags": "Comedy, Romance, Shounen, Romantic Comedy, School Life, Based on a Manga",
+      "actual_rating": 4.36,
+      "predictions": {
+        "lr": 3.62,
+        "dt": 3.49,
+        "mlp": 4.17
+      },
+      "errors": {
+        "lr": 0.74,
+        "dt": 0.87,
+        "mlp": 0.19
+      }
+    },
+    {
+      "id": 1553,
+      "name": "LMYK: 0 (zero) (English Version)",
+      "type": "Music",
+      "episodes": 12,
+      "studio": "Bones",
+      "release_year": 2021,
+      "release_season": "Unknown",
+      "tags": "Adventure, Drama, Fantasy, Shounen, 19th Century, Europe, France, Non-Human Protagonists, Supernatural, Vampires, Based on a Manga",
+      "actual_rating": 3.86,
+      "predictions": {
+        "lr": 3.95,
+        "dt": 3.78,
+        "mlp": 4.16
+      },
+      "errors": {
+        "lr": 0.09,
+        "dt": 0.08,
+        "mlp": 0.3
+      }
+    },
+    {
+      "id": 7277,
+      "name": "Nogizaka46: Boku wa Boku wo Suki ni Naru",
+      "type": "Music",
+      "episodes": 12,
+      "studio": "Unknown",
+      "release_year": 2021,
+      "release_season": "Unknown",
+      "tags": "",
+      "actual_rating": 3.38,
+      "predictions": {
+        "lr": 3.24,
+        "dt": 3.37,
+        "mlp": 3.44
+      },
+      "errors": {
+        "lr": 0.14,
+        "dt": 0.01,
+        "mlp": 0.06
+      }
+    },
+    {
+      "id": 3385,
+      "name": "Ado: Ashura-chan",
+      "type": "Music",
+      "episodes": 12,
+      "studio": "Unknown",
+      "release_year": 2021,
+      "release_season": "Unknown",
+      "tags": "",
+      "actual_rating": 3.63,
+      "predictions": {
+        "lr": 3.24,
+        "dt": 3.37,
+        "mlp": 3.44
+      },
+      "errors": {
+        "lr": 0.39,
+        "dt": 0.26,
+        "mlp": 0.19
+      }
+    },
+    {
+      "id": 512,
+      "name": "Tian Bao Fuyao Lu 2nd Season",
+      "type": "Web  ",
+      "episodes": 13,
+      "studio": "Sparkly Key Animation Studio",
+      "release_year": 2021,
+      "release_season": "Unknown",
+      "tags": "BL, Fantasy, Romance, Shounen-ai, Chinese Animation, Based on a Web Novel, CG Animation",
+      "actual_rating": 4.12,
+      "predictions": {
+        "lr": 3.63,
+        "dt": 3.87,
+        "mlp": 4.06
+      },
+      "errors": {
+        "lr": 0.49,
+        "dt": 0.25,
+        "mlp": 0.06
+      }
+    },
+    {
+      "id": 48,
+      "name": "Demon Slayer: Kimetsu no Yaiba - Mugen Train",
+      "type": "TV   ",
+      "episodes": 12,
+      "studio": "ufotable",
+      "release_year": 2021,
+      "release_season": "Fall ",
+      "tags": "Action, Drama, Fantasy, Shounen, Demons, Historical, Orphans, Siblings, Swordplay, Trains, Based on a Manga, Mature Themes,, Suicide,, Violence",
+      "actual_rating": 4.43,
+      "predictions": {
+        "lr": 4.04,
+        "dt": 3.78,
+        "mlp": 4.3
+      },
+      "errors": {
+        "lr": 0.39,
+        "dt": 0.65,
+        "mlp": 0.13
+      }
+    },
+    {
+      "id": 3427,
+      "name": "Yuuki Yuuna is a Hero: The Great Mankai Chapter",
+      "type": "TV   ",
+      "episodes": 12,
+      "studio": "Studio Gokumi",
+      "release_year": 2021,
+      "release_season": "Fall ",
+      "tags": "Action, Drama, Fantasy, Magical Girl, Henshin Heroes, Magic, Original Work",
+      "actual_rating": 3.63,
+      "predictions": {
+        "lr": 3.56,
+        "dt": 3.31,
+        "mlp": 3.65
+      },
+      "errors": {
+        "lr": 0.07,
+        "dt": 0.32,
+        "mlp": 0.02
+      }
+    },
+    {
+      "id": 14469,
+      "name": "Wonder Egg Priority Special Edition",
+      "type": "TV Sp",
+      "episodes": 12,
+      "studio": "CloverWorks",
+      "release_year": 2021,
+      "release_season": "Unknown",
+      "tags": "Supernatural, Original Work",
+      "actual_rating": 2.73,
+      "predictions": {
+        "lr": 3.37,
+        "dt": 3.31,
+        "mlp": 3.14
+      },
+      "errors": {
+        "lr": 0.64,
+        "dt": 0.58,
+        "mlp": 0.41
+      }
+    },
+    {
+      "id": 4353,
+      "name": "BanG Dream! Girls Band Party! Pico: Fever",
+      "type": "Web  ",
+      "episodes": 15,
+      "studio": "DMM.futureworks",
+      "release_year": 2021,
+      "release_season": "Fall ",
+      "tags": "Chibi, Music, Short Episodes, Showbiz",
+      "actual_rating": 3.55,
+      "predictions": {
+        "lr": 3.16,
+        "dt": 3.36,
+        "mlp": 3.42
+      },
+      "errors": {
+        "lr": 0.39,
+        "dt": 0.19,
+        "mlp": 0.13
+      }
+    },
+    {
+      "id": 4774,
+      "name": "Ashita wa Nichiyoubi",
+      "type": "Music",
+      "episodes": 12,
+      "studio": "Unknown",
+      "release_year": 2021,
+      "release_season": "Unknown",
+      "tags": "VTubers",
+      "actual_rating": 3.52,
+      "predictions": {
+        "lr": 3.24,
+        "dt": 3.37,
+        "mlp": 3.44
+      },
+      "errors": {
+        "lr": 0.28,
+        "dt": 0.15,
+        "mlp": 0.08
+      }
+    },
+    {
+      "id": 8268,
+      "name": "Bean Bandit",
+      "type": "OVA  ",
+      "episodes": 1,
+      "studio": "Creators in Pack",
+      "release_year": 2021,
+      "release_season": "Unknown",
+      "tags": "Action, Seinen, Bounty Hunters, Guns, Based on a Manga",
+      "actual_rating": 3.33,
+      "predictions": {
+        "lr": 3.44,
+        "dt": 3.49,
+        "mlp": 3.61
+      },
+      "errors": {
+        "lr": 0.11,
+        "dt": 0.16,
+        "mlp": 0.28
+      }
+    }
+  ],
+  "test_sample_count": 100
+}
