@@ -126,22 +126,22 @@
       "mae": 0.2449,
       "rmse": 0.3218,
       "r2": 0.3578,
-      "train_time": 0.068,
-      "pred_time": 0.0001
+      "train_time": 0.067,
+      "pred_time": 0.0
     },
     "dt": {
       "mae": 0.2504,
       "rmse": 0.3322,
       "r2": 0.3155,
-      "train_time": 0.142,
-      "pred_time": 0.0027
+      "train_time": 0.118,
+      "pred_time": 0.0026
     },
     "mlp": {
       "mae": 0.2183,
       "rmse": 0.2941,
       "r2": 0.4635,
-      "train_time": 7.129,
-      "pred_time": 0.0012
+      "train_time": 5.302,
+      "pred_time": 0.0007
     }
   },
   "history_mlp": [
@@ -1034,7 +1034,8 @@
         "lr": 0.72,
         "dt": 0.49,
         "mlp": 0.22
-      }
+      },
+      "poster_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx124136-vmrRRFsjwcD8.jpg"
     },
     {
       "id": 10364,
@@ -1055,7 +1056,8 @@
         "lr": 0.6,
         "dt": 0.49,
         "mlp": 0.78
-      }
+      },
+      "poster_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx124675-fNI06ipb65vy.jpg"
     },
     {
       "id": 4129,
@@ -1076,7 +1078,8 @@
         "lr": 0.07,
         "dt": 0.26,
         "mlp": 0.22
-      }
+      },
+      "poster_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx131096-h8aDl2NjJoNM.jpg"
     },
     {
       "id": 4834,
@@ -1097,7 +1100,8 @@
         "lr": 0.07,
         "dt": 0.26,
         "mlp": 0.43
-      }
+      },
+      "poster_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx125351-gpF3Z1bD30fO.jpg"
     },
     {
       "id": 89,
@@ -1118,7 +1122,8 @@
         "lr": 0.74,
         "dt": 0.87,
         "mlp": 0.19
-      }
+      },
+      "poster_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx124080-3i22mRVPBS0T.jpg"
     },
     {
       "id": 1553,
@@ -1139,7 +1144,8 @@
         "lr": 0.09,
         "dt": 0.08,
         "mlp": 0.3
-      }
+      },
+      "poster_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx131646-cuyGfKcekZ62.jpg"
     },
     {
       "id": 7277,
@@ -1202,7 +1208,8 @@
         "lr": 0.49,
         "dt": 0.25,
         "mlp": 0.06
-      }
+      },
+      "poster_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx116182-W5Uj5asq3KSI.jpg"
     },
     {
       "id": 48,
@@ -1223,7 +1230,8 @@
         "lr": 0.39,
         "dt": 0.65,
         "mlp": 0.13
-      }
+      },
+      "poster_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx129874-g6ZKXB94Hui1.jpg"
     },
     {
       "id": 3427,
@@ -1244,7 +1252,8 @@
         "lr": 0.07,
         "dt": 0.32,
         "mlp": 0.02
-      }
+      },
+      "poster_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx122292-8oLPI6hdBC0E.jpg"
     },
     {
       "id": 14469,
@@ -1265,7 +1274,8 @@
         "lr": 0.64,
         "dt": 0.58,
         "mlp": 0.41
-      }
+      },
+      "poster_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx124845-JXORhqCTGt04.jpg"
     },
     {
       "id": 4353,
@@ -1286,7 +1296,8 @@
         "lr": 0.39,
         "dt": 0.19,
         "mlp": 0.13
-      }
+      },
+      "poster_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx135171-prqopjfpm21S.png"
     },
     {
       "id": 4774,
@@ -1307,7 +1318,8 @@
         "lr": 0.28,
         "dt": 0.15,
         "mlp": 0.08
-      }
+      },
+      "poster_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b138530-CBvu8BkORPY1.png"
     },
     {
       "id": 8268,
@@ -1328,7 +1340,8 @@
         "lr": 0.11,
         "dt": 0.16,
         "mlp": 0.28
-      }
+      },
+      "poster_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx104329-GozJjHEk3TdS.png"
     }
   ],
   "test_sample_count": 100

@@ -41,6 +41,7 @@ export interface AnimeItem {
   release_season?: string;
   tags?: string;
   actual_rating?: number;
+  poster_url?: string;
   predictions?: Predictions;
   errors?: PredictionErrors;
 }

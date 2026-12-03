@@ -106,13 +106,26 @@ export const PresetsScreen: FC<PresetsScreenProps> = ({
                   onClick={() => onSelectPresetForPrediction(preset)}
                   className="text-left group cursor-pointer"
                 >
-                  <div className="aspect-[3/4] w-full bg-[#1E1E1E] border border-[#262626] group-hover:border-[#444444] rounded-lg flex flex-col items-center justify-center px-3 text-center transition-colors">
-                    <span className="text-[11px] text-[#777777] group-hover:text-[#A0A0A0] transition-colors">
-                      Постер не добавлен
-                    </span>
-                    <span className="text-[11px] text-[#F25454] opacity-0 group-hover:opacity-100 mt-1.5 transition-opacity">
-                      Предсказать →
-                    </span>
+                  <div className="aspect-[3/4] w-full bg-[#1E1E1E] border border-[#262626] group-hover:border-[#444444] rounded-lg overflow-hidden flex flex-col items-center justify-center text-center transition-colors relative">
+                    {preset.poster_url ? (
+                      <img
+                        src={preset.poster_url}
+                        alt={preset.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="px-3">
+                        <span className="text-[11px] text-[#777777] group-hover:text-[#A0A0A0] transition-colors">
+                          Постер не добавлен
+                        </span>
+                      </div>
+                    )}
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="text-[11px] font-medium text-[#F25454]">
+                        Предсказать →
+                      </span>
+                    </div>
                   </div>
 
                   <p className="text-[13px] font-medium text-white mt-2.5 line-clamp-1 group-hover:text-[#F25454] transition-colors">

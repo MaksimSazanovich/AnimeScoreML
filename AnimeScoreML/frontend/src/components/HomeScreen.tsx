@@ -183,8 +183,16 @@ export const HomeScreen: FC<HomeScreenProps> = ({
 
           {/* Превью выбранного тайтла */}
           <div className="mt-5 flex flex-col sm:flex-row items-start gap-5">
-            <div className="w-[116px] h-[160px] bg-[#222222] rounded-lg flex flex-col items-center justify-center text-center px-3 shrink-0">
-              <span className="text-[11px] text-[#777777]">Нет постера</span>
+            <div className="w-[116px] h-[160px] bg-[#222222] rounded-lg overflow-hidden flex flex-col items-center justify-center text-center shrink-0">
+              {selectedItem?.poster_url ? (
+                <img
+                  src={selectedItem.poster_url}
+                  alt={selectedItem.name}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <span className="text-[11px] text-[#777777] px-3">Нет постера</span>
+              )}
             </div>
 
             <div className="flex-1 min-w-0">

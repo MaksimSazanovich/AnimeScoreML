@@ -59,8 +59,16 @@ export const PredictionResultsScreen: FC<PredictionResultsScreenProps> = ({
       {/* Карточка выбранного тайтла */}
       <div className="bg-[#181818] border border-[#262626] rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
         <div className="flex items-center gap-5 min-w-0">
-          <div className="w-[72px] h-[96px] bg-[#222222] rounded-lg flex items-center justify-center text-[11px] text-[#777777] shrink-0">
-            Нет постера
+          <div className="w-[72px] h-[96px] bg-[#222222] rounded-lg overflow-hidden flex items-center justify-center text-[11px] text-[#777777] shrink-0">
+            {anime?.poster_url ? (
+              <img
+                src={anime.poster_url}
+                alt={anime.name}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <span>Нет постера</span>
+            )}
           </div>
           <div className="min-w-0">
             <h2 className="text-[16px] font-semibold text-white truncate">
