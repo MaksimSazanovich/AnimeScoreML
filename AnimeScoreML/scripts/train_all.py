@@ -154,14 +154,12 @@ def run_training_pipeline(csv_path: str = None, models_dir: str = None):
             }
         })
         
-    # 10. Формирование подборки тестовой выборки для UI проверки моделей
+    # 10. Формирование полного каталога отложенной тестовой выборки (все записи test_df)
     test_catalog = []
-    for _, row in test_df.head(100).iterrows():
-        row_df = pd.DataFrame([row])
-        x_row = preprocessor.transform(row_df)
-        pred_lr = float(lr_model.predict(x_row)[0])
-        pred_dt = float(dt_model.predict(x_row)[0])
-        pred_mlp = float(predict_mlp(mlp_model, x_row)[0])
+    for idx, (_, row) in enumerate(test_df.iterrows()):
+        pred_lr = float(lr_test_preds[idx])
+        pred_dt = float(dt_test_preds[idx])
+        pred_mlp = float(mlp_test_preds[idx])
         actual = float(row['Rating'])
         test_catalog.append({
             "id": int(row['Rank']) if pd.notna(row['Rank']) else int(_),

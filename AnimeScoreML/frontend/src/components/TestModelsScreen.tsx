@@ -15,6 +15,7 @@ export const TestModelsScreen: FC<TestModelsScreenProps> = ({
   const [genreFilter, setGenreFilter] = useState('Все жанры');
   const [typeFilter, setTypeFilter] = useState('Все типы');
   const [yearFilter, setYearFilter] = useState('Все годы');
+  const [visibleCount, setVisibleCount] = useState(50);
 
   const hasData = testCatalog.length > 0;
 
@@ -63,7 +64,10 @@ export const TestModelsScreen: FC<TestModelsScreenProps> = ({
     setGenreFilter('Все жанры');
     setTypeFilter('Все типы');
     setYearFilter('Все годы');
+    setVisibleCount(50);
   };
+
+  const visibleCatalog = filteredCatalog.slice(0, visibleCount);
 
   return (
     <div className="space-y-6">
@@ -191,7 +195,7 @@ export const TestModelsScreen: FC<TestModelsScreenProps> = ({
                 </td>
               </tr>
             ) : (
-              filteredCatalog.map((item) => (
+              visibleCatalog.map((item) => (
                 <tr
                   key={item.id}
                   onClick={() => onSelectAnimeForPrediction(item)}
@@ -229,11 +233,21 @@ export const TestModelsScreen: FC<TestModelsScreenProps> = ({
         </table>
       </div>
 
-      {/* Сноски */}
-      <p className="text-[12px] text-[#777777]">
-        Объём выборки: {hasData ? `${filteredCatalog.length} из ${testCatalog.length}` : '—'}.
-        Нажмите на любую строку для детального сравнения прогнозов.
-      </p>
+      {/* Пагинация и сноски */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p className="text-[12px] text-[#777777]">
+          Объём выборки: {hasData ? `${filteredCatalog.length} из ${testCatalog.length}` : '—'}.
+          Нажмите на любую строку для детального сравнения прогнозов.
+        </p>
+        {visibleCount < filteredCatalog.length && (
+          <button
+            onClick={() => setVisibleCount((prev) => prev + 50)}
+            className="bg-[#1A1A1A] hover:bg-[#222222] border border-[#2A2A2A] text-[#E5E5E5] text-[12px] font-medium px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer self-start sm:self-auto"
+          >
+            Показать ещё 50 ({filteredCatalog.length - visibleCount} осталось)
+          </button>
+        )}
+      </div>
     </div>
   );
 };
