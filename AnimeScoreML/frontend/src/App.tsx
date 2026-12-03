@@ -28,8 +28,23 @@ import type {
   PredictResponse,
 } from './api';
 
+const VALID_TABS: TabType[] = [
+  'home',
+  'prediction-results',
+  'test-models',
+  'presets',
+  'edit-meta',
+  'create',
+  'analytics',
+];
+
+const getInitialTab = (): TabType => {
+  const hash = window.location.hash.replace('#', '') as TabType;
+  return VALID_TABS.includes(hash) ? hash : 'home';
+};
+
 export const App: FC = () => {
-  const [currentTab, setCurrentTab] = useState<TabType>('home');
+  const [currentTab, setCurrentTab] = useState<TabType>(getInitialTab);
   const [status, setStatus] = useState<AppStatus | null>(null);
   const [options, setOptions] = useState<OptionsData | null>(null);
   const [presets, setPresets] = useState<AnimeItem[]>([]);
@@ -39,6 +54,22 @@ export const App: FC = () => {
   const [selectedAnime, setSelectedAnime] = useState<AnimeItem | null>(null);
   const [currentPredictions, setCurrentPredictions] = useState<Predictions | null>(null);
   const [currentErrors, setCurrentErrors] = useState<PredictionErrors | null>(null);
+
+  const navigateTo = (tab: TabType) => {
+    if (tab === currentTab) return;
+    setCurrentTab(tab);
+    window.history.pushState({ tab }, '', `#${tab}`);
+  };
+
+  useEffect(() => {
+    window.history.replaceState({ tab: currentTab }, '', `#${currentTab}`);
+    const handlePopState = (e: PopStateEvent) => {
+      const nextTab = (e.state?.tab as TabType) || getInitialTab();
+      setCurrentTab(VALID_TABS.includes(nextTab) ? nextTab : 'home');
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   const loadData = async () => {
     try {
@@ -90,7 +121,7 @@ export const App: FC = () => {
     if (item.predictions) {
       setCurrentPredictions(item.predictions);
       setCurrentErrors(item.errors ?? null);
-      setCurrentTab('prediction-results');
+      navigateTo('prediction-results');
       return;
     }
 
@@ -115,16 +146,16 @@ export const App: FC = () => {
       } else {
         setCurrentErrors(null);
       }
-      setCurrentTab('prediction-results');
+      navigateTo('prediction-results');
     } catch (e) {
       console.error('Ошибка при расчёте прогнозов:', e);
-      setCurrentTab('prediction-results');
+      navigateTo('prediction-results');
     }
   };
 
   const handleEditPreset = (preset: AnimeItem) => {
     setSelectedAnime(preset);
-    setCurrentTab('edit-meta');
+    navigateTo('edit-meta');
   };
 
   const handleSuccessFormPrediction = (anime: AnimeItem, result: PredictResponse) => {
@@ -139,14 +170,14 @@ export const App: FC = () => {
     } else {
       setCurrentErrors(null);
     }
-    setCurrentTab('prediction-results');
+    navigateTo('prediction-results');
   };
 
   return (
     <div className="min-h-screen bg-[#121212] text-[#F5F5F5] flex flex-col">
       <TopNav
         currentTab={currentTab}
-        onSelectTab={(tab) => setCurrentTab(tab)}
+        onSelectTab={navigateTo}
         status={status}
       />
 
@@ -156,9 +187,9 @@ export const App: FC = () => {
             status={status}
             testCatalog={testCatalog}
             onSelectAnimeForPrediction={handleSelectAnimeForPrediction}
-            onGoToPresets={() => setCurrentTab('presets')}
-            onGoToCreate={() => setCurrentTab('create')}
-            onGoToAnalytics={() => setCurrentTab('analytics')}
+            onGoToPresets={() => navigateTo('presets')}
+            onGoToCreate={() => navigateTo('create')}
+            onGoToAnalytics={() => navigateTo('analytics')}
             onTriggerRetrain={handleTriggerRetrain}
           />
         )}
@@ -168,7 +199,7 @@ export const App: FC = () => {
             anime={selectedAnime}
             predictions={currentPredictions}
             errors={currentErrors}
-            onBackToSelection={() => setCurrentTab('home')}
+            onBackToSelection={() => navigateTo('home')}
           />
         )}
 
@@ -191,7 +222,7 @@ export const App: FC = () => {
           <EditMetadataScreen
             initialItem={selectedAnime}
             options={options}
-            onBack={() => setCurrentTab('presets')}
+            onBack={() => navigateTo('presets')}
             onSuccessPrediction={handleSuccessFormPrediction}
           />
         )}
