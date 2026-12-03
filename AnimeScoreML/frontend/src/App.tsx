@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
 import type { FC } from 'react';
-import { Sidebar } from './components/Sidebar';
-import type { TabType } from './components/Sidebar';
-import { Header } from './components/Header';
+import { TopNav } from './components/TopNav';
+import type { TabType } from './components/TopNav';
 import { HomeScreen } from './components/HomeScreen';
 import { PredictionResultsScreen } from './components/PredictionResultsScreen';
 import { TestModelsScreen } from './components/TestModelsScreen';
@@ -10,22 +9,23 @@ import { PresetsScreen } from './components/PresetsScreen';
 import { EditMetadataScreen } from './components/EditMetadataScreen';
 import { CreateAnimeScreen } from './components/CreateAnimeScreen';
 import { AnalyticsScreen } from './components/AnalyticsScreen';
-import { 
-  fetchStatus, 
-  fetchOptions, 
-  fetchPresets, 
-  fetchTestCatalog, 
-  fetchAnalytics, 
-  predictScore
+import {
+  fetchStatus,
+  fetchOptions,
+  fetchPresets,
+  fetchTestCatalog,
+  fetchAnalytics,
+  predictScore,
+  triggerRetrain,
 } from './api';
-import type { 
-  AppStatus, 
-  OptionsData, 
-  AnimeItem, 
-  AnalyticsData, 
-  Predictions, 
-  PredictionErrors, 
-  PredictResponse 
+import type {
+  AppStatus,
+  OptionsData,
+  AnimeItem,
+  AnalyticsData,
+  Predictions,
+  PredictionErrors,
+  PredictResponse,
 } from './api';
 
 export const App: FC = () => {
@@ -49,7 +49,7 @@ export const App: FC = () => {
           fetchOptions(),
           fetchPresets(),
           fetchTestCatalog(),
-          fetchAnalytics()
+          fetchAnalytics(),
         ]);
         setOptions(opt);
         setPresets(pre);
@@ -65,9 +65,28 @@ export const App: FC = () => {
     loadData();
   }, []);
 
+  useEffect(() => {
+    if (!status?.is_training) return;
+    const interval = setInterval(() => {
+      loadData();
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [status?.is_training]);
+
+  const handleTriggerRetrain = async () => {
+    try {
+      await triggerRetrain();
+      setStatus((prev) =>
+        prev ? { ...prev, is_training: true } : { has_dataset: true, models_ready: false, is_training: true, features_count: 0 }
+      );
+    } catch (e) {
+      console.error('Ошибка запуска обучения:', e);
+    }
+  };
+
   const handleSelectAnimeForPrediction = async (item: AnimeItem) => {
     setSelectedAnime(item);
-    
+
     if (item.predictions) {
       setCurrentPredictions(item.predictions);
       setCurrentErrors(item.errors ?? null);
@@ -83,7 +102,7 @@ export const App: FC = () => {
         studio: item.studio,
         release_year: item.release_year,
         release_season: item.release_season,
-        tags: item.tags
+        tags: item.tags,
       });
 
       setCurrentPredictions(res.predictions);
@@ -123,136 +142,75 @@ export const App: FC = () => {
     setCurrentTab('prediction-results');
   };
 
-  const getHeaderInfo = () => {
-    const modelsReady = status?.models_ready ?? false;
-    const badgeType = modelsReady ? 'emerald' : 'slate';
-    const statusBadge = modelsReady ? 'Модели готовы' : 'Ожидается подготовка';
-
-    switch (currentTab) {
-      case 'home':
-        return {
-          breadcrumbs: ['AnimeScoreML', 'Главная'],
-          statusBadge,
-          badgeType: badgeType as 'emerald' | 'slate'
-        };
-      case 'prediction-results':
-        return {
-          breadcrumbs: ['AnimeScoreML', 'Главная', 'Результаты прогноза'],
-          statusBadge,
-          badgeType: badgeType as 'emerald' | 'slate'
-        };
-      case 'test-models':
-        return {
-          breadcrumbs: ['AnimeScoreML', 'Проверка моделей'],
-          statusBadge: `Отложено: ${testCatalog.length}`,
-          badgeType: 'sky' as const
-        };
-      case 'presets':
-        return {
-          breadcrumbs: ['AnimeScoreML', 'Аниме-пресеты'],
-          statusBadge: `${presets.length} шаблонов`,
-          badgeType: 'sky' as const
-        };
-      case 'edit-meta':
-        return {
-          breadcrumbs: ['AnimeScoreML', 'Аниме-пресеты', 'Редактирование'],
-          statusBadge: 'Режим черновика',
-          badgeType: 'amber' as const
-        };
-      case 'create':
-        return {
-          breadcrumbs: ['AnimeScoreML', 'Создать аниме'],
-          statusBadge: 'Пользовательский ввод',
-          badgeType: 'slate' as const
-        };
-      case 'analytics':
-        return {
-          breadcrumbs: ['AnimeScoreML', 'Аналитика'],
-          statusBadge: 'R² = 0.46',
-          badgeType: 'emerald' as const
-        };
-    }
-  };
-
-  const headerInfo = getHeaderInfo();
-
   return (
-    <div className="min-h-screen bg-[#0B111D] text-slate-100 flex">
-      <Sidebar 
-        currentTab={currentTab} 
-        onSelectTab={(tab) => setCurrentTab(tab)} 
-        status={status} 
+    <div className="min-h-screen bg-[#121212] text-[#F5F5F5] flex flex-col">
+      <TopNav
+        currentTab={currentTab}
+        onSelectTab={(tab) => setCurrentTab(tab)}
+        status={status}
       />
 
-      <div className="flex-1 ml-64 flex flex-col min-h-screen">
-        <Header 
-          breadcrumbs={headerInfo.breadcrumbs}
-          statusBadge={headerInfo.statusBadge}
-          badgeType={headerInfo.badgeType}
-        />
+      <main className="flex-1 w-full max-w-[1160px] mx-auto px-6 py-10 pb-20">
+        {currentTab === 'home' && (
+          <HomeScreen
+            status={status}
+            testCatalog={testCatalog}
+            onSelectAnimeForPrediction={handleSelectAnimeForPrediction}
+            onGoToPresets={() => setCurrentTab('presets')}
+            onGoToCreate={() => setCurrentTab('create')}
+            onGoToAnalytics={() => setCurrentTab('analytics')}
+            onTriggerRetrain={handleTriggerRetrain}
+          />
+        )}
 
-        <main className="flex-1 p-8 pb-16">
-          {currentTab === 'home' && (
-            <HomeScreen
-              status={status}
-              options={options}
-              presets={presets}
-              testCatalog={testCatalog}
-              onSelectAnimeForPrediction={handleSelectAnimeForPrediction}
-              onGoToPresets={() => setCurrentTab('presets')}
-              onGoToCreate={() => setCurrentTab('create')}
-              onGoToAnalytics={() => setCurrentTab('analytics')}
-            />
-          )}
+        {currentTab === 'prediction-results' && (
+          <PredictionResultsScreen
+            anime={selectedAnime}
+            predictions={currentPredictions}
+            errors={currentErrors}
+            onBackToSelection={() => setCurrentTab('home')}
+          />
+        )}
 
-          {currentTab === 'prediction-results' && (
-            <PredictionResultsScreen
-              anime={selectedAnime}
-              predictions={currentPredictions}
-              errors={currentErrors}
-              onBackToSelection={() => setCurrentTab('home')}
-            />
-          )}
+        {currentTab === 'test-models' && (
+          <TestModelsScreen
+            testCatalog={testCatalog}
+            onSelectAnimeForPrediction={handleSelectAnimeForPrediction}
+          />
+        )}
 
-          {currentTab === 'test-models' && (
-            <TestModelsScreen
-              testCatalog={testCatalog}
-              onSelectAnimeForPrediction={handleSelectAnimeForPrediction}
-            />
-          )}
+        {currentTab === 'presets' && (
+          <PresetsScreen
+            presets={presets}
+            onSelectPresetForPrediction={handleSelectAnimeForPrediction}
+            onEditPreset={handleEditPreset}
+          />
+        )}
 
-          {currentTab === 'presets' && (
-            <PresetsScreen
-              presets={presets}
-              onSelectPresetForPrediction={handleSelectAnimeForPrediction}
-              onEditPreset={handleEditPreset}
-            />
-          )}
+        {currentTab === 'edit-meta' && (
+          <EditMetadataScreen
+            initialItem={selectedAnime}
+            options={options}
+            onBack={() => setCurrentTab('presets')}
+            onSuccessPrediction={handleSuccessFormPrediction}
+          />
+        )}
 
-          {currentTab === 'edit-meta' && (
-            <EditMetadataScreen
-              initialItem={selectedAnime}
-              options={options}
-              onBack={() => setCurrentTab('presets')}
-              onSuccessPrediction={handleSuccessFormPrediction}
-            />
-          )}
+        {currentTab === 'create' && (
+          <CreateAnimeScreen
+            options={options}
+            onSuccessPrediction={handleSuccessFormPrediction}
+          />
+        )}
 
-          {currentTab === 'create' && (
-            <CreateAnimeScreen
-              options={options}
-              onSuccessPrediction={handleSuccessFormPrediction}
-            />
-          )}
-
-          {currentTab === 'analytics' && (
-            <AnalyticsScreen
-              analytics={analytics}
-              onRefresh={loadData}
-            />
-          )}
-        </main>
-      </div>
+        {currentTab === 'analytics' && (
+          <AnalyticsScreen
+            analytics={analytics}
+            status={status}
+            onTriggerRetrain={handleTriggerRetrain}
+          />
+        )}
+      </main>
     </div>
   );
 };

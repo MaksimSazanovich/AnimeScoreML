@@ -1,6 +1,5 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import type { FC } from 'react';
-import { Search, AlertCircle, ArrowUpRight, RotateCcw } from 'lucide-react';
 import type { AnimeItem } from '../api';
 
 interface TestModelsScreenProps {
@@ -13,207 +12,228 @@ export const TestModelsScreen: FC<TestModelsScreenProps> = ({
   onSelectAnimeForPrediction,
 }) => {
   const [search, setSearch] = useState('');
-  const [selectedGenre, setSelectedGenre] = useState('Все жанры');
-  const [selectedType, setSelectedType] = useState('Все типы');
-  const [selectedYear, setSelectedYear] = useState('Все годы');
+  const [genreFilter, setGenreFilter] = useState('Все жанры');
+  const [typeFilter, setTypeFilter] = useState('Все типы');
+  const [yearFilter, setYearFilter] = useState('Все годы');
 
-  const genres = ['Все жанры', 'Action', 'Comedy', 'Drama', 'Fantasy', 'Romance', 'Sci Fi', 'Shounen'];
-  const types = ['Все типы', 'TV', 'Movie', 'OVA', 'Web'];
-  const years = ['Все годы', '2024', '2023', '2022', '2021', '2020'];
+  const hasData = testCatalog.length > 0;
 
-  const filteredList = testCatalog.filter((item) => {
-    if (search.trim()) {
-      const q = search.toLowerCase();
-      if (!item.name.toLowerCase().includes(q) && !item.studio.toLowerCase().includes(q)) {
-        return false;
+  const availableGenres = useMemo(() => {
+    const set = new Set<string>();
+    testCatalog.forEach((item) => {
+      if (item.tags) {
+        item.tags.split(',').forEach((t) => {
+          const clean = t.trim();
+          if (clean) set.add(clean);
+        });
       }
-    }
-    if (selectedGenre !== 'Все жанры' && (!item.tags || !item.tags.includes(selectedGenre))) {
-      return false;
-    }
-    if (selectedType !== 'Все типы' && item.type !== selectedType) {
-      return false;
-    }
-    if (selectedYear !== 'Все годы' && item.release_year.toString() !== selectedYear) {
-      return false;
-    }
-    return true;
-  });
+    });
+    return ['Все жанры', ...Array.from(set).sort().slice(0, 25)];
+  }, [testCatalog]);
 
-  const handleResetFilters = () => {
+  const availableTypes = useMemo(() => {
+    const set = new Set<string>(testCatalog.map((i) => i.type).filter(Boolean));
+    return ['Все типы', ...Array.from(set).sort()];
+  }, [testCatalog]);
+
+  const availableYears = useMemo(() => {
+    const set = new Set<number>(testCatalog.map((i) => i.release_year).filter(Boolean));
+    return ['Все годы', ...Array.from(set).sort((a, b) => b - a).map(String)];
+  }, [testCatalog]);
+
+  const filteredCatalog = useMemo(() => {
+    return testCatalog.filter((item) => {
+      const q = search.trim().toLowerCase();
+      const matchSearch =
+        !q ||
+        item.name.toLowerCase().includes(q) ||
+        item.studio.toLowerCase().includes(q);
+      const matchGenre =
+        genreFilter === 'Все жанры' ||
+        (item.tags && item.tags.toLowerCase().includes(genreFilter.toLowerCase()));
+      const matchType = typeFilter === 'Все типы' || item.type === typeFilter;
+      const matchYear =
+        yearFilter === 'Все годы' || String(item.release_year) === yearFilter;
+      return matchSearch && matchGenre && matchType && matchYear;
+    });
+  }, [testCatalog, search, genreFilter, typeFilter, yearFilter]);
+
+  const handleReset = () => {
     setSearch('');
-    setSelectedGenre('Все жанры');
-    setSelectedType('Все типы');
-    setSelectedYear('Все годы');
+    setGenreFilter('Все жанры');
+    setTypeFilter('Все типы');
+    setYearFilter('Все годы');
   };
 
   return (
-    <div className="space-y-6 max-w-6xl">
-      <div className="flex items-center justify-between">
-        <div>
-          <span className="text-[11px] font-bold tracking-wider uppercase text-sky-400">
-            ОТЛОЖЕННАЯ ТЕСТОВАЯ ВЫБОРКА
-          </span>
-          <h1 className="text-3xl font-extrabold text-slate-100 tracking-tight mt-1 mb-1">
-            Проверка моделей
-          </h1>
-          <p className="text-sm text-slate-400">
-            Сопоставьте прогнозы с фактом на данных, которые не использовались при обучении.
-          </p>
-        </div>
-
-        <div className="px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
-          Выборка загружена ({testCatalog.length} тайтлов)
-        </div>
+    <div className="space-y-6">
+      {/* Заголовок */}
+      <div>
+        <h1 className="text-[32px] font-semibold tracking-tight text-white leading-tight">
+          Проверка моделей
+        </h1>
+        <p className="text-[14px] text-[#8E8E8E] mt-2">
+          Сравните прогнозы с фактом на отложенной тестовой выборке.
+        </p>
       </div>
 
-      <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-start gap-3">
-        <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-        <div className="text-xs text-amber-200/90 leading-relaxed">
-          <strong className="text-amber-300 font-semibold">Строго отложенные данные. </strong>
-          Каждый тайтл ниже никогда не участвовал в подборе весов моделей. Выберите любую строку для детального разбора ошибок.
+      {/* Плашка статуса */}
+      {!hasData && (
+        <div className="bg-[#181818] border border-[#262626] rounded-xl px-5 py-3.5 text-[13px] text-[#A0A0A0]">
+          Выборка не загружена. Подготовьте данные и обучите модели на главной странице.
         </div>
-      </div>
+      )}
 
-      <div className="p-5 rounded-2xl bg-[#121A2C] border border-[#202D44] space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-          <div className="relative md:col-span-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Поиск по названию..."
-              className="w-full bg-[#0A0F1A] border border-[#1E293B] rounded-lg pl-9 pr-3 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-sky-500"
-            />
-          </div>
-
-          <div>
-            <select
-              value={selectedGenre}
-              onChange={(e) => setSelectedGenre(e.target.value)}
-              className="w-full bg-[#0A0F1A] border border-[#1E293B] rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-500"
-            >
-              {genres.map(g => <option key={g} value={g}>{g}</option>)}
-            </select>
-          </div>
-
-          <div>
-            <select
-              value={selectedType}
-              onChange={(e) => setSelectedType(e.target.value)}
-              className="w-full bg-[#0A0F1A] border border-[#1E293B] rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-500"
-            >
-              {types.map(t => <option key={t} value={t}>{t}</option>)}
-            </select>
-          </div>
-
-          <div>
-            <select
-              value={selectedYear}
-              onChange={(e) => setSelectedYear(e.target.value)}
-              className="w-full bg-[#0A0F1A] border border-[#1E293B] rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-500"
-            >
-              {years.map(y => <option key={y} value={y}>{y}</option>)}
-            </select>
-          </div>
+      {/* Фильтры */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div className="md:col-span-6">
+          <label className="block text-[12px] text-[#8E8E8E] mb-1.5">Название</label>
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Поиск по названию"
+            className="w-full bg-[#181818] border border-[#2A2A2A] focus:border-[#444444] rounded-lg px-3.5 py-2 text-[13px] text-white placeholder-[#666666] outline-none"
+          />
         </div>
 
-        <div className="flex items-center justify-between text-xs pt-1 border-t border-[#1E293B]">
-          <span className="text-slate-400">
-            Найдено тайтлов: <strong className="text-slate-200 font-semibold">{filteredList.length}</strong>
-          </span>
-          <button
-            onClick={handleResetFilters}
-            className="flex items-center gap-1.5 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+        <div className="md:col-span-2">
+          <label className="block text-[12px] text-[#8E8E8E] mb-1.5">Жанр</label>
+          <select
+            value={genreFilter}
+            onChange={(e) => setGenreFilter(e.target.value)}
+            className="w-full bg-[#181818] border border-[#2A2A2A] rounded-lg px-3 py-2 text-[13px] text-white outline-none"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>Сбросить фильтры</span>
-          </button>
+            {availableGenres.map((g) => (
+              <option key={g} value={g}>
+                {g}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="md:col-span-2">
+          <label className="block text-[12px] text-[#8E8E8E] mb-1.5">Тип</label>
+          <select
+            value={typeFilter}
+            onChange={(e) => setTypeFilter(e.target.value)}
+            className="w-full bg-[#181818] border border-[#2A2A2A] rounded-lg px-3 py-2 text-[13px] text-white outline-none"
+          >
+            {availableTypes.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="md:col-span-2">
+          <label className="block text-[12px] text-[#8E8E8E] mb-1.5">Год</label>
+          <select
+            value={yearFilter}
+            onChange={(e) => setYearFilter(e.target.value)}
+            className="w-full bg-[#181818] border border-[#2A2A2A] rounded-lg px-3 py-2 text-[13px] text-white outline-none"
+          >
+            {availableYears.map((y) => (
+              <option key={y} value={y}>
+                {y}
+              </option>
+            ))}
+          </select>
         </div>
       </div>
 
-      <div className="rounded-2xl bg-[#121A2C] border border-[#202D44] overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr className="border-b border-[#1E293B] bg-[#0E1524]/70 text-slate-400 font-medium">
-                <th className="py-3.5 px-4 font-semibold">Тайтл / метаданные</th>
-                <th className="py-3.5 px-4 font-semibold text-center">Факт (1–5)</th>
-                <th className="py-3.5 px-4 font-semibold text-center">Linear Reg (прогноз / ош.)</th>
-                <th className="py-3.5 px-4 font-semibold text-center">Decision Tree (прогноз / ош.)</th>
-                <th className="py-3.5 px-4 font-semibold text-center">PyTorch MLP (прогноз / ош.)</th>
-                <th className="py-3.5 px-4 text-right">Действие</th>
+      {/* Заголовок таблицы и сброс */}
+      <div className="flex items-center justify-between pt-1">
+        <h2 className="text-[16px] font-semibold text-white">
+          {hasData ? 'Каталог тестовой выборки' : 'Структура каталога'}
+        </h2>
+        <button
+          onClick={handleReset}
+          className="bg-[#1A1A1A] hover:bg-[#222222] border border-[#2A2A2A] text-[#E5E5E5] text-[13px] font-medium px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer"
+        >
+          Сбросить фильтры
+        </button>
+      </div>
+
+      {/* Таблица */}
+      <div className="bg-[#181818] border border-[#262626] rounded-xl overflow-x-auto">
+        <table className="w-full text-left border-collapse min-w-[760px]">
+          <thead>
+            <tr className="border-b border-[#262626] text-[12px] text-[#8E8E8E]">
+              <th className="py-3.5 px-5 font-medium">Тайтл / метаданные</th>
+              <th className="py-3.5 px-4 font-medium">Факт</th>
+              <th className="py-3.5 px-4 font-medium">
+                <div>Linear Regression</div>
+                <div className="text-[11px] font-normal text-[#666666]">Прогноз / абс. ошибка</div>
+              </th>
+              <th className="py-3.5 px-4 font-medium">
+                <div>Decision Tree</div>
+                <div className="text-[11px] font-normal text-[#666666]">Прогноз / абс. ошибка</div>
+              </th>
+              <th className="py-3.5 px-4 font-medium">
+                <div>PyTorch MLP</div>
+                <div className="text-[11px] font-normal text-[#666666]">Прогноз / абс. ошибка</div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {!hasData ? (
+              <tr>
+                <td colSpan={5} className="py-10 text-center text-[13px] text-[#777777]">
+                  Данные выборки ещё не загружены.
+                </td>
               </tr>
-            </thead>
-            <tbody className="divide-y divide-[#1E293B]">
-              {filteredList.slice(0, 40).map((anime) => {
-                const preds = anime.predictions;
-                const errors = anime.errors;
-                return (
-                  <tr 
-                    key={anime.id} 
-                    className="hover:bg-[#162035]/60 transition-colors group cursor-pointer"
-                    onClick={() => onSelectAnimeForPrediction(anime)}
-                  >
-                    <td className="py-3.5 px-4 max-w-xs">
-                      <div className="font-semibold text-slate-100 group-hover:text-sky-300 transition-colors truncate">
-                        {anime.name}
-                      </div>
-                      <div className="text-[11px] text-slate-400 mt-0.5 truncate">
-                        {anime.release_year} · {anime.type} · {anime.studio}
-                      </div>
-                    </td>
-
-                    <td className="py-3.5 px-4 text-center font-mono font-bold text-emerald-400">
-                      {anime.actual_rating?.toFixed(2) ?? '—'}
-                    </td>
-
-                    <td className="py-3.5 px-4 text-center font-mono">
-                      <span className="text-slate-200">{preds?.lr.toFixed(2) ?? '—'}</span>
-                      <span className="text-[10px] text-slate-500 ml-1.5">
-                        ({errors?.lr ? `±${errors.lr.toFixed(2)}` : '—'})
-                      </span>
-                    </td>
-
-                    <td className="py-3.5 px-4 text-center font-mono">
-                      <span className="text-slate-200">{preds?.dt.toFixed(2) ?? '—'}</span>
-                      <span className="text-[10px] text-slate-500 ml-1.5">
-                        ({errors?.dt ? `±${errors.dt.toFixed(2)}` : '—'})
-                      </span>
-                    </td>
-
-                    <td className="py-3.5 px-4 text-center font-mono">
-                      <span className="text-slate-200">{preds?.mlp.toFixed(2) ?? '—'}</span>
-                      <span className="text-[10px] text-slate-500 ml-1.5">
-                        ({errors?.mlp ? `±${errors.mlp.toFixed(2)}` : '—'})
-                      </span>
-                    </td>
-
-                    <td className="py-3.5 px-4 text-right">
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onSelectAnimeForPrediction(anime);
-                        }}
-                        className="inline-flex items-center gap-1 text-xs text-sky-400 hover:text-sky-300 font-medium transition-colors"
-                      >
-                        <span>Открыть</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="p-3 bg-[#0E1524]/50 border-t border-[#1E293B] text-[11px] text-slate-500 flex justify-between items-center px-4">
-          <span>Показано первых 40 строк из отложенного каталога</span>
-          <span>Объём выборки: {testCatalog.length} аниме</span>
-        </div>
+            ) : filteredCatalog.length === 0 ? (
+              <tr>
+                <td colSpan={5} className="py-10 text-center text-[13px] text-[#777777]">
+                  По заданным фильтрам ничего не найдено.
+                </td>
+              </tr>
+            ) : (
+              filteredCatalog.map((item) => (
+                <tr
+                  key={item.id}
+                  onClick={() => onSelectAnimeForPrediction(item)}
+                  className="border-t border-[#222222] hover:bg-[#1E1E1E] transition-colors cursor-pointer"
+                >
+                  <td className="py-3.5 px-5">
+                    <p className="text-[13px] font-medium text-white">{item.name}</p>
+                    <p className="text-[12px] text-[#8E8E8E] mt-0.5">
+                      {item.release_year} · {item.type} · {item.studio}
+                      {item.tags ? ` · ${item.tags.split(',').slice(0, 2).join(', ')}` : ''}
+                    </p>
+                  </td>
+                  <td className="py-3.5 px-4 text-[13px] font-medium text-white">
+                    {item.actual_rating !== undefined ? item.actual_rating.toFixed(2) : '—'}
+                  </td>
+                  <td className="py-3.5 px-4 text-[13px] text-[#E5E5E5]">
+                    {item.predictions?.lr !== undefined
+                      ? `${item.predictions.lr.toFixed(2)} / ${item.errors?.lr.toFixed(2) ?? '—'}`
+                      : '— / —'}
+                  </td>
+                  <td className="py-3.5 px-4 text-[13px] text-[#E5E5E5]">
+                    {item.predictions?.dt !== undefined
+                      ? `${item.predictions.dt.toFixed(2)} / ${item.errors?.dt.toFixed(2) ?? '—'}`
+                      : '— / —'}
+                  </td>
+                  <td className="py-3.5 px-4 text-[13px] text-[#E5E5E5]">
+                    {item.predictions?.mlp !== undefined
+                      ? `${item.predictions.mlp.toFixed(2)} / ${item.errors?.mlp.toFixed(2) ?? '—'}`
+                      : '— / —'}
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
       </div>
+
+      {/* Сноски */}
+      <p className="text-[12px] text-[#777777]">
+        Объём выборки: {hasData ? `${filteredCatalog.length} из ${testCatalog.length}` : '—'}.
+        Нажмите на любую строку для детального сравнения прогнозов.
+      </p>
     </div>
   );
 };

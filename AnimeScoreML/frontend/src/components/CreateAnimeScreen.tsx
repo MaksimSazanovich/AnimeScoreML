@@ -1,380 +1,324 @@
 import { useState } from 'react';
-import type { FC, FormEvent, KeyboardEvent } from 'react';
-import { Sparkles, RotateCcw, X, Info, ShieldCheck } from 'lucide-react';
+import type { FC } from 'react';
 import { predictScore } from '../api';
-import type { OptionsData, AnimeItem, PredictResponse } from '../api';
+import type { AnimeItem, OptionsData, PredictResponse } from '../api';
 
 interface CreateAnimeScreenProps {
   options: OptionsData | null;
   onSuccessPrediction: (anime: AnimeItem, result: PredictResponse) => void;
 }
 
+const DEFAULT_TAGS = [
+  'Action', 'Adventure', 'Comedy', 'Drama', 'Fantasy',
+  'Romance', 'Sci Fi', 'Shounen', 'Slice of Life', 'Supernatural',
+];
+
 export const CreateAnimeScreen: FC<CreateAnimeScreenProps> = ({
   options,
   onSuccessPrediction,
 }) => {
   const [name, setName] = useState('Моё новое аниме');
-  const [releaseYear, setReleaseYear] = useState<number>(2024);
-  const [releaseSeason, setReleaseSeason] = useState('Fall');
+  const [releaseYear, setReleaseYear] = useState('2024');
+  const [releaseSeason, setReleaseSeason] = useState('Spring');
   const [animeType, setAnimeType] = useState('TV');
-  const [episodes, setEpisodes] = useState<number>(12);
-  const [durationMinutes, setDurationMinutes] = useState<number>(24);
-  const [source, setSource] = useState('Manga');
-  const [studio, setStudio] = useState('MAPPA');
-  
+  const [episodes, setEpisodes] = useState('12');
+  const [studio, setStudio] = useState('Unknown');
   const [selectedTags, setSelectedTags] = useState<string[]>(['Action', 'Fantasy']);
-  const [tagInput, setTagInput] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const availableTags = options?.top_tags ?? ['Action', 'Comedy', 'Drama', 'Fantasy', 'Romance', 'Sci Fi', 'Shounen'];
-  const availableTypes = options?.types ?? ['TV', 'Movie', 'OVA', 'Web', 'Music'];
-  const availableSeasons = options?.seasons ?? ['Spring', 'Summer', 'Fall', 'Winter', 'Unknown'];
-  const availableStudios = options?.top_studios ?? ['Toei Animation', 'Sunrise', 'J.C.Staff', 'MADHOUSE', 'Production I.G', 'Bones', 'MAPPA', 'ufotable', 'Unknown'];
-  const availableSources = ['Manga', 'Light Novel', 'Original Work', 'Visual Novel', 'Game', 'Book', 'Other'];
+  const yearNum = Number(releaseYear);
+  const isYearValid =
+    /^\d{4}$/.test(releaseYear.trim()) && yearNum >= 1950 && yearNum <= 2035;
+  const episodesNum = Number(episodes);
+  const isEpisodesValid = !Number.isNaN(episodesNum) && episodesNum >= 1;
+  const isFormValid = name.trim().length > 0 && isYearValid && isEpisodesValid;
 
-  const handleToggleTag = (tag: string) => {
-    if (selectedTags.includes(tag)) {
-      setSelectedTags(selectedTags.filter(t => t !== tag));
-    } else {
-      setSelectedTags([...selectedTags, tag]);
-    }
+  const availableTags = options?.top_tags?.slice(0, 16) || DEFAULT_TAGS;
+  const availableTypes = options?.types || ['TV', 'Movie', 'OVA', 'ONA', 'Web', 'Special'];
+  const availableSeasons = options?.seasons || ['Spring', 'Summer', 'Fall', 'Winter', 'Unknown'];
+  const availableStudios = options?.top_studios || ['Bones', 'MADHOUSE', 'MAPPA', 'ufotable', 'Unknown'];
+
+  const toggleTag = (tag: string) => {
+    setSelectedTags((prev) =>
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+    );
   };
 
-  const handleAddCustomTag = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter' && tagInput.trim()) {
-      e.preventDefault();
-      if (!selectedTags.includes(tagInput.trim())) {
-        setSelectedTags([...selectedTags, tagInput.trim()]);
-      }
-      setTagInput('');
-    }
-  };
-
-  const handleResetForm = () => {
+  const handleReset = () => {
     setName('Моё новое аниме');
-    setReleaseYear(2024);
-    setReleaseSeason('Fall');
+    setReleaseYear('2024');
+    setReleaseSeason('Spring');
     setAnimeType('TV');
-    setEpisodes(12);
-    setDurationMinutes(24);
-    setSource('Manga');
-    setStudio('MAPPA');
+    setEpisodes('12');
+    setStudio('Unknown');
     setSelectedTags(['Action', 'Fantasy']);
-    setErrorMessage(null);
+    setErrorMsg(null);
   };
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    setErrorMessage(null);
-
-    if (releaseYear < 1960 || releaseYear > 2030) {
-      setErrorMessage('Укажите год четырьмя цифрами, например 2024 (диапазон 1960 - 2030).');
-      return;
-    }
-    if (episodes <= 0) {
-      setErrorMessage('Количество эпизодов должно быть целым положительным числом.');
-      return;
-    }
-
+  const handleSubmit = async () => {
+    if (!isFormValid) return;
     setIsSubmitting(true);
+    setErrorMsg(null);
+
     try {
+      const tagsStr = selectedTags.join(', ');
       const res = await predictScore({
-        name,
+        name: name.trim(),
         type: animeType,
-        episodes,
+        episodes: episodesNum,
         studio,
-        release_year: releaseYear,
+        release_year: yearNum,
         release_season: releaseSeason,
-        tags: selectedTags.join(', ')
+        tags: tagsStr,
       });
 
-      const newItem: AnimeItem = {
+      const createdAnime: AnimeItem = {
         id: Date.now(),
-        name,
+        name: name.trim(),
         type: animeType,
-        episodes,
+        episodes: episodesNum,
         studio,
-        release_year: releaseYear,
+        release_year: yearNum,
         release_season: releaseSeason,
-        tags: selectedTags.join(', '),
-        predictions: res.predictions
+        tags: tagsStr,
       };
 
-      onSuccessPrediction(newItem, res);
-    } catch (err: any) {
-      setErrorMessage(err?.response?.data?.detail || 'Ошибка при вызове модели машинного обучения.');
+      onSuccessPrediction(createdAnime, res);
+    } catch (e: any) {
+      setErrorMsg(e?.response?.data?.detail || 'Ошибка расчёта. Проверьте, обучены ли модели.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="space-y-6 max-w-5xl">
+    <div className="space-y-6">
+      {/* Заголовок */}
       <div>
-        <span className="text-[11px] font-bold tracking-wider uppercase text-sky-400">
-          СОБСТВЕННЫЙ НАБОР ПРИЗНАКОВ
-        </span>
-        <h1 className="text-3xl font-extrabold text-slate-100 tracking-tight mt-1 mb-1">
+        <h1 className="text-[32px] font-semibold tracking-tight text-white leading-tight">
           Создать аниме
         </h1>
-        <p className="text-sm text-slate-400">
-          Опишите свой тайтл и сравните, как его признаки оценят три модели по шкале 1–5.
+        <p className="text-[14px] text-[#8E8E8E] mt-2">
+          Опишите свой тайтл и узнайте, как его оценят три модели.
         </p>
       </div>
 
-      <div className="p-4 rounded-xl bg-sky-950/20 border border-sky-800/30 flex items-start gap-3">
-        <Info className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-        <div className="text-xs text-slate-300 leading-relaxed">
-          <strong className="text-sky-300 font-semibold">Набор полей предобработки. </strong>
-          Форма соответствует реально обученному препроцессингу. Неподдерживаемые признаки не передаются в регрессию.
-        </div>
+      {/* Плашка */}
+      <div className="bg-[#181818] border border-[#262626] rounded-xl px-5 py-3.5 text-[13px] text-[#A0A0A0]">
+        В модель попадут только поддерживаемые признаки, без целевой оценки и рейтинг-ранга.
       </div>
 
-      {errorMessage && (
-        <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
-          {errorMessage}
+      {errorMsg && (
+        <div className="bg-[#181818] border border-[#F25454] rounded-xl px-5 py-3.5 text-[13px] text-[#F25454]">
+          {errorMsg}
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-6 rounded-2xl bg-[#121A2C] border border-[#202D44] space-y-4">
-            <div>
-              <h3 className="text-sm font-bold text-slate-100">Основная информация</h3>
-              <p className="text-[11px] text-slate-400 mt-0.5">
-                Название — для вашего удобства. Входные признаки уточняются после проверки схемы.
-              </p>
-            </div>
+      {/* Форма (2 колонки) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Левая колонка */}
+        <div className="lg:col-span-8 space-y-8">
+          <section className="space-y-4">
+            <h2 className="text-[16px] font-semibold text-white">Основная информация</h2>
 
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                Название проекта
-              </label>
+              <label className="block text-[12px] text-[#8E8E8E] mb-1.5">Название проекта</label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                required
-                className="w-full bg-[#0A0F1A] border border-[#1E293B] rounded-lg px-3.5 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-sky-500"
+                placeholder="Моё новое аниме"
+                className="w-full bg-[#181818] border border-[#2A2A2A] focus:border-[#444444] rounded-lg px-3.5 py-2.5 text-[13px] text-white placeholder-[#666666] outline-none"
               />
-              <span className="text-[10px] text-slate-500 mt-1 block">
-                Не используется как готовая оценка
-              </span>
+              <p className="text-[11px] text-[#777777] mt-1.5">
+                Название используется только для отображения.
+              </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                  Год выпуска
-                </label>
+                <label className="block text-[12px] text-[#8E8E8E] mb-1.5">Год выпуска</label>
                 <input
-                  type="number"
+                  type="text"
                   value={releaseYear}
-                  onChange={(e) => setReleaseYear(Number(e.target.value))}
-                  required
-                  className="w-full bg-[#0A0F1A] border border-[#1E293B] rounded-lg px-3.5 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-sky-500"
+                  onChange={(e) => setReleaseYear(e.target.value)}
+                  placeholder="2024"
+                  className={`w-full bg-[#181818] border rounded-lg px-3.5 py-2.5 text-[13px] outline-none ${
+                    isYearValid
+                      ? 'border-[#2A2A2A] focus:border-[#444444] text-white'
+                      : 'border-[#F25454] text-[#F25454]'
+                  }`}
                 />
-                <span className="text-[10px] text-slate-500 mt-1 block">
-                  Укажите год четырьмя цифрами (например, 2024)
-                </span>
+                {!isYearValid && (
+                  <p className="text-[11px] text-[#F25454] mt-1.5">
+                    Укажите год четырьмя цифрами, например 2024.
+                  </p>
+                )}
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label className="block text-[12px] text-[#8E8E8E] mb-1.5">
                   Сезон · необязательно
                 </label>
                 <select
                   value={releaseSeason}
                   onChange={(e) => setReleaseSeason(e.target.value)}
-                  className="w-full bg-[#0A0F1A] border border-[#1E293B] rounded-lg px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500"
+                  className="w-full bg-[#181818] border border-[#2A2A2A] rounded-lg px-3.5 py-2.5 text-[13px] text-white outline-none"
                 >
-                  {availableSeasons.map(s => <option key={s} value={s}>{s}</option>)}
+                  {availableSeasons.map((s) => (
+                    <option key={s} value={s}>
+                      {s}
+                    </option>
+                  ))}
                 </select>
               </div>
             </div>
-          </div>
+          </section>
 
-          <div className="p-6 rounded-2xl bg-[#121A2C] border border-[#202D44] space-y-4">
-            <div>
-              <h3 className="text-sm font-bold text-slate-100">Жанры и теги</h3>
-              <p className="text-[11px] text-slate-400 mt-0.5">Жанры · мультивыбор</p>
-            </div>
+          <section className="space-y-4">
+            <h2 className="text-[16px] font-semibold text-white">Формат выпуска</h2>
 
-            <div className="min-h-12 p-2.5 rounded-lg bg-[#0A0F1A] border border-[#1E293B] flex flex-wrap gap-1.5">
-              {selectedTags.length === 0 ? (
-                <span className="text-xs text-slate-500 self-center">Жанры не выбраны</span>
-              ) : (
-                selectedTags.map(tag => (
-                  <span 
-                    key={tag}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs"
-                  >
-                    <span>{tag}</span>
-                    <button 
-                      type="button" 
-                      onClick={() => handleToggleTag(tag)}
-                      className="hover:text-sky-100"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
-                ))
-              )}
-            </div>
-
-            <div className="flex flex-wrap gap-1">
-              {availableTags.slice(0, 8).map(tag => (
-                <button
-                  key={tag}
-                  type="button"
-                  onClick={() => handleToggleTag(tag)}
-                  className={`px-2.5 py-1 rounded text-xs font-medium transition-colors cursor-pointer ${
-                    selectedTags.includes(tag)
-                      ? 'bg-sky-500 text-slate-950 font-semibold'
-                      : 'bg-[#162035] text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  {tag}
-                </button>
-              ))}
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1">
-                Теги · необязательно (Enter для добавления)
-              </label>
-              <input
-                type="text"
-                value={tagInput}
-                onChange={(e) => setTagInput(e.target.value)}
-                onKeyDown={handleAddCustomTag}
-                placeholder="Добавить тег..."
-                className="w-full bg-[#0A0F1A] border border-[#1E293B] rounded-lg px-3.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-sky-500"
-              />
-              <span className="text-[10px] text-slate-500 mt-1 block">
-                Произвольные теги не ломают форму и обрабатываются безопасно
-              </span>
-            </div>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-[#121A2C] border border-[#202D44] space-y-4">
-            <h3 className="text-sm font-bold text-slate-100 pb-2 border-b border-[#1E293B]">
-              Формат выпуска
-            </h3>
-
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                  Тип аниме
-                </label>
+                <label className="block text-[12px] text-[#8E8E8E] mb-1.5">Тип аниме</label>
                 <select
                   value={animeType}
                   onChange={(e) => setAnimeType(e.target.value)}
-                  className="w-full bg-[#0A0F1A] border border-[#1E293B] rounded-lg px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500"
+                  className="w-full bg-[#181818] border border-[#2A2A2A] rounded-lg px-3.5 py-2.5 text-[13px] text-white outline-none"
                 >
-                  {availableTypes.map(t => <option key={t} value={t}>{t}</option>)}
+                  {availableTypes.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label className="block text-[12px] text-[#8E8E8E] mb-1.5">
                   Количество эпизодов
                 </label>
                 <input
                   type="number"
-                  value={episodes}
-                  onChange={(e) => setEpisodes(Number(e.target.value))}
-                  required
                   min={1}
-                  className="w-full bg-[#0A0F1A] border border-[#1E293B] rounded-lg px-3.5 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-sky-500"
-                />
-                <span className="text-[10px] text-slate-500 mt-1 block">Целое число ≥ 1</span>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                  Длительность эпизода, мин
-                </label>
-                <input
-                  type="number"
-                  value={durationMinutes}
-                  onChange={(e) => setDurationMinutes(Number(e.target.value))}
-                  className="w-full bg-[#0A0F1A] border border-[#1E293B] rounded-lg px-3.5 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-sky-500"
+                  value={episodes}
+                  onChange={(e) => setEpisodes(e.target.value)}
+                  placeholder="Целое число ≥ 1"
+                  className={`w-full bg-[#181818] border rounded-lg px-3.5 py-2.5 text-[13px] outline-none ${
+                    isEpisodesValid
+                      ? 'border-[#2A2A2A] focus:border-[#444444] text-white'
+                      : 'border-[#F25454] text-[#F25454]'
+                  }`}
                 />
               </div>
-
-              <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                  Первоисточник · необязательно
-                </label>
-                <select
-                  value={source}
-                  onChange={(e) => setSource(e.target.value)}
-                  className="w-full bg-[#0A0F1A] border border-[#1E293B] rounded-lg px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500"
-                >
-                  {availableSources.map(s => <option key={s} value={s}>{s}</option>)}
-                </select>
-              </div>
             </div>
-          </div>
+          </section>
 
-          <div className="p-6 rounded-2xl bg-[#121A2C] border border-[#202D44] space-y-4 flex flex-col justify-between">
-            <div className="space-y-4">
-              <h3 className="text-sm font-bold text-slate-100 pb-2 border-b border-[#1E293B]">
-                Дополнительные метаданные
-              </h3>
+          {/* Кнопки */}
+          <div className="flex flex-wrap items-center gap-2.5 pt-2">
+            <button
+              onClick={handleSubmit}
+              disabled={!isFormValid || isSubmitting}
+              className={`px-4 py-2 rounded-lg text-[13px] font-medium transition-colors ${
+                isFormValid && !isSubmitting
+                  ? 'bg-[#F25454] hover:bg-[#E04444] text-[#121212] cursor-pointer'
+                  : 'bg-[#242424] text-[#777777] cursor-not-allowed'
+              }`}
+            >
+              {isSubmitting ? 'Расчёт...' : 'Предсказать'}
+            </button>
 
-              <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                  Студия производства
-                </label>
-                <select
-                  value={studio}
-                  onChange={(e) => setStudio(e.target.value)}
-                  className="w-full bg-[#0A0F1A] border border-[#1E293B] rounded-lg px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500"
-                >
-                  {availableStudios.map(s => <option key={s} value={s}>{s}</option>)}
-                </select>
-                <span className="text-[10px] text-slate-500 mt-1 block">
-                  Только значения из подтверждённой схемы (топ студий + категория Other)
-                </span>
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-[#0A0F1A] border border-[#1E293B] flex items-center gap-2.5 text-xs text-slate-400">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Без целевой оценки, рейтинг-ранга и признаков прямой утечки ответа.</span>
-            </div>
+            <button
+              onClick={handleReset}
+              className="bg-[#1A1A1A] hover:bg-[#222222] border border-[#2A2A2A] text-[#E5E5E5] text-[13px] font-medium px-4 py-2 rounded-lg transition-colors cursor-pointer"
+            >
+              Сбросить форму
+            </button>
           </div>
         </div>
 
-        <div className="flex items-center gap-3 pt-2">
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs shadow-md shadow-sky-500/20 transition-all cursor-pointer"
-          >
-            <Sparkles className="w-4 h-4" />
-            <span>{isSubmitting ? 'Расчёт прогнозов...' : 'Предсказать'}</span>
-          </button>
+        {/* Правая колонка */}
+        <div className="lg:col-span-4 space-y-8">
+          <section className="space-y-4">
+            <h2 className="text-[16px] font-semibold text-white">Жанры и теги</h2>
 
-          <button
-            type="button"
-            onClick={handleResetForm}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#162035] hover:bg-[#1E293B] border border-[#202D44] text-xs font-medium text-slate-300 transition-colors cursor-pointer"
-          >
-            <RotateCcw className="w-4 h-4" />
-            <span>Сбросить форму</span>
-          </button>
+            <div className="flex flex-wrap gap-2">
+              {availableTags.map((tag) => {
+                const active = selectedTags.includes(tag);
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => toggleTag(tag)}
+                    className={`px-2.5 py-1 rounded-md text-[12px] font-medium border transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[#222222] text-[#F25454] border-[#2E2E2E]'
+                        : 'bg-[#181818] text-[#A0A0A0] border-[#262626] hover:text-white'
+                    }`}
+                  >
+                    {tag}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div>
+              <label className="block text-[12px] text-[#8E8E8E] mb-1.5">
+                Теги · необязательно
+              </label>
+              <select
+                value=""
+                onChange={(e) => {
+                  const val = e.target.value;
+                  if (val && !selectedTags.includes(val)) {
+                    setSelectedTags((prev) => [...prev, val]);
+                  }
+                }}
+                className="w-full bg-[#181818] border border-[#2A2A2A] rounded-lg px-3.5 py-2.5 text-[13px] text-white outline-none"
+              >
+                <option value="">Добавить из списка схемы</option>
+                {(options?.top_tags || DEFAULT_TAGS).map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </section>
+
+          <section className="space-y-4">
+            <h2 className="text-[16px] font-semibold text-white">Дополнительно</h2>
+
+            <div>
+              <label className="block text-[12px] text-[#8E8E8E] mb-1.5">
+                Студия · необязательно
+              </label>
+              <select
+                value={studio}
+                onChange={(e) => setStudio(e.target.value)}
+                className="w-full bg-[#181818] border border-[#2A2A2A] rounded-lg px-3.5 py-2.5 text-[13px] text-white outline-none"
+              >
+                <option value="Unknown">Не выбрана</option>
+                {availableStudios.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <p className="text-[12px] text-[#777777] leading-relaxed">
+              Необязательные поля можно оставить пустыми. Пустые значения обрабатываются по правилам подготовки данных.
+            </p>
+          </section>
         </div>
+      </div>
 
-        <p className="text-xs text-slate-500">
-          В результате появятся прогнозы Linear Regression, Decision Tree и PyTorch MLP по шкале 1–5. Для собственного аниме без фактического рейтинга абсолютная ошибка не рассчитывается.
-        </p>
-      </form>
+      {/* Сноски */}
+      <p className="text-[12px] text-[#777777] pt-2">
+        Для собственного аниме без фактического рейтинга абсолютная ошибка не рассчитывается.
+      </p>
     </div>
   );
 };

@@ -2,21 +2,17 @@
 
 @layer base {
   :root {
-    --bg-page: #0B111D;
-    --bg-sidebar: #0E1524;
-    --bg-card: #121A2C;
-    --bg-card-sub: #162035;
-    --bg-input: #0A0F1A;
-    --border-color: #1E293B;
-    --border-card: #202D44;
-    --text-primary: #F1F5F9;
-    --text-secondary: #94A3B8;
-    --text-muted: #64748B;
-    --accent-blue: #38BDF8;
-    --accent-blue-hover: #0EA5E9;
-    --accent-teal: #2DD4BF;
-    --accent-purple: #A78BFA;
-    --status-amber: #F59E0B;
+    --bg-page: #121212;
+    --bg-surface: #181818;
+    --bg-surface-hover: #1E1E1E;
+    --bg-subtle: #222222;
+    --border-color: #262626;
+    --border-input: #2E2E2E;
+    --text-primary: #F5F5F5;
+    --text-secondary: #8E8E8E;
+    --text-muted: #666666;
+    --accent-coral: #F25454;
+    --accent-coral-hover: #E04444;
   }
 }
 
@@ -29,7 +25,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Стилизация скроллбара под Figma UI */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -38,9 +33,9 @@ body {
   background: var(--bg-page);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border-color);
+  background: #2A2A2A;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+  background: #404040;
 }
