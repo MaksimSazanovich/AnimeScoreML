@@ -64,6 +64,8 @@ export const EditMetadataScreen: FC<EditMetadataScreenProps> = ({
   const isFormValid = name.trim().length > 0 && isYearValid && isEpisodesValid;
 
   const availableTags = options?.top_tags?.slice(0, 16) || DEFAULT_TAGS;
+  const chipTags = Array.from(new Set([...availableTags, ...selectedTags]));
+  const dropdownTags = [...(options?.top_tags || DEFAULT_TAGS)].sort((a, b) => a.localeCompare(b));
   const availableTypes = options?.types || ['TV', 'Movie', 'OVA', 'ONA', 'Web', 'Special'];
   const availableSeasons = options?.seasons || ['Spring', 'Summer', 'Fall', 'Winter', 'Unknown'];
   const availableStudios = options?.top_studios || ['Bones', 'MADHOUSE', 'MAPPA', 'ufotable', 'Unknown'];
@@ -291,7 +293,7 @@ export const EditMetadataScreen: FC<EditMetadataScreenProps> = ({
             <h2 className="text-[16px] font-semibold text-white">Жанры и теги</h2>
 
             <div className="flex flex-wrap gap-2">
-              {availableTags.map((tag) => {
+              {chipTags.map((tag) => {
                 const active = selectedTags.includes(tag);
                 return (
                   <button
@@ -327,7 +329,7 @@ export const EditMetadataScreen: FC<EditMetadataScreenProps> = ({
                   className="w-full bg-[#181818] border border-[#2A2A2A] rounded-lg px-3.5 py-2.5 text-[13px] text-white outline-none"
                 >
                   <option value="">Добавить поддерживаемый тег</option>
-                  {(options?.top_tags || DEFAULT_TAGS).map((t) => (
+                  {dropdownTags.map((t) => (
                     <option key={t} value={t}>
                       {t}
                     </option>
