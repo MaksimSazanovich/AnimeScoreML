@@ -219,3 +219,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 *.docx
+
+# Local ML study notes (never push)
+AnimeScoreML/ML_STUDY_PLAN.md
+AnimeScoreML/docs/study/
